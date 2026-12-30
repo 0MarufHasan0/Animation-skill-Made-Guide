@@ -1,0 +1,27 @@
+# Changelog — AI Animation Skill Ecosystem
+
+Format follows Keep a Changelog loosely; versions are ecosystem semver
+(see `docs/VERSIONING.md`).
+
+## [0.3.1] — 2026-12-30
+- Chat-AI single-file system (`chat-ai/ANIMATION-SKILL-SYSTEM.md` in zip): one uploadable file for Gemini/Claude chat with NO agent needed — activation prompt + measurement dimensions + P1/P2/P3 + template + worked example + accuracy protocol. Video in → final SKILL.md out.
+
+## [0.3.0] — 2026-12-30
+- ONE-ZIP master pack: the AI prompt pack (P1/P2/P3 files) is now inside the master zip under `prompts/ai-pack/`; `START-HERE.md` documents the single-zip workflow (give zip + video to Gemini/Claude/Antigravity/any agent → final skill → story → anime).
+
+## [0.2.0] — 2026-12-30
+- New specialist skill `video-style-clone`: executable decode → measure → demo → compare → voice → final short workflow (bundled Python decode/compare scripts + HyperFrames/Three.js starter kit, 17 built-in looks + new-style builder). Owner-provided pack, merged and adapted to ecosystem conventions.
+- Master pack entrypoints: `START-HERE.md` + `AGENT-PROMPT.md` (any-agent install for Antigravity/Claude/Gemini CLI/OpenCode), `prompts/` (AI-SKILL-PROMPTS + GEMINI-TO-STYLE guide), `templates/style-skill-template.md`, worked example final style skill under `examples/`.
+- Reference app (not packaged): website Reference → Style page. Local 8B generation is slow (>600 s recorded); direct prompt chain remains primary.
+
+## [0.1.0] — 2026-12-30
+First packaged preview of the Professional Core (35 skills).
+- Universal Core: `animation-core`, `production-workflow`, `animation-quality-control`
+- Character Production: design, consistency, model sheets, facial expressions, acting, rigging preparation
+- Environment Production: environment design, background illustration, architecture & props, environment consistency
+- Story & Direction: story development, script & dialogue (BN/EN), scene breakdown, art direction, camera direction
+- Animation Specialists: 2D vector, 2D rigging (FK/IK), frame-by-frame, motion graphics, 3D workflow, physics-based motion, hybrid production
+- Reference Analysis: evidence-graded style extraction (no copying)
+- Production Support: animatic, AI image/video prompting, voice production, lip-sync planning, sound & music, subtitles, post-production
+- Multi-Channel: channel-profile-management (+ isolation test)
+- Verified on this machine: OpenCode v2.2.6 discovery/load; FFmpeg QSV/libx264; Ollama llama3.1:8b (100% GPU Vulkan); Piper EN+BN; MongoDB persistence; whisper.cpp EN alignment. Claude-compatible layout: structural only (live load untested). ComfyUI generation: not yet verified (see docs/COMPATIBILITY.md).

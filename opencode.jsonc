@@ -1,0 +1,9 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Canonical skill source for the AI Animation Skill Ecosystem (Transformation decision:
+  // skills/<id>/SKILL.md at repo root). OpenCode discovers each such directory as one skill.
+  // Relative paths resolve from the active OpenCode working directory.
+  "skills": [
+    "./skills"
+  ]
+}

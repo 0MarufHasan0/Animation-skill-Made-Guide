@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>অ্যানিমেশন মাস্টার গাইড — এক zip থেকে ভিডিও → ফাইনাল স্কিল → অ্যানিমে</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 17mm 16mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Hind Siliguri", "Noto Sans Bengali", "Nirmala UI", sans-serif; color: #1c2333; font-size: 14.5px; line-height: 1.75; margin: 0; }
+  h1 { font-size: 27px; line-height: 1.3; margin: 0 0 6px; color: #14213d; }
+  .sub { color: #5a6478; font-size: 15px; margin: 0 0 22px; }
+  h2 { font-size: 20px; margin: 30px 0 8px; padding-bottom: 5px; border-bottom: 2px solid #e8a33d; color: #14213d; break-after: avoid; }
+  h3 { font-size: 16.5px; margin: 20px 0 4px; color: #24365e; break-after: avoid; }
+  p, li { margin: 4px 0; }
+  ul, ol { margin: 6px 0 10px; padding-left: 24px; }
+  code, pre { font-family: Consolas, "Courier New", monospace; }
+  code { background: #f1efe9; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  pre { background: #f6f4ee; border: 1px solid #ddd5c2; border-radius: 8px; padding: 12px 14px; font-size: 12px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; direction: ltr; text-align: left; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 16px; font-size: 13.5px; }
+  th, td { border: 1px solid #cfd3dd; padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: #14213d; color: #fff; }
+  .note { background: #fdf6e7; border: 1px solid #e8a33d; border-radius: 8px; padding: 12px 16px; margin: 14px 0; }
+  .small { color: #5a6478; font-size: 13px; }
+  .pagebreak { break-before: page; }
+</style>
+</head><body>
+
+<h1>অ্যানিমেশন মাস্টার গাইড</h1>
+<p class="sub">এক zip থেকে ভিডিও → ফাইনাল স্কিল → অ্যানিমে &nbsp;|&nbsp; AI Animation Skill Ecosystem v0.3.0 (বাংলা গাইড)</p>
+
+<div class="note"><strong>মূল কথা:</strong> আপনার লাগবে একটাই ফাইল — <code>animation-skills-v0.3.0.zip</code>। এই zip-টা Gemini / Claude / Antigravity / যেকোনো agent বা AI-কে দিলেই চলবে। তারপর video দিলে সে style decode করে আপনার <strong>final skill</strong> বানাবে; এরপর story দিলে ঐ skill ব্যবহার করে animation-এর shot list ও prompts (বা সরাসরি render) পাবেন।</div>
+
+<h2>১. এই zip-এ যা যা আছে</h2>
+<ul>
+  <li><strong>46 professional skills</strong> — director, script (বাংলা/English), storyboard, character design ও identity-lock, rigging ও IK, backgrounds, voice (Piper English + Bangla), lip-sync, sound, editing, QC, rendering — OpenCode ও Claude layout দুটোতেই।</li>
+  <li><strong><code>video-style-clone</code> skill (executable)</strong> — video decode করার Python scripts (<code>decode.py</code>, <code>compare.py</code>), HyperFrames/Three.js starter render kit, 17 built-in look + নতুন style বানানোর নিয়ম।</li>
+  <li><strong><code>START-HERE.md</code> ও <code>AGENT-PROMPT.md</code></strong> — zip থেকে agent কীভাবে install/load করবে তার বিস্তারিত নির্দেশনা।</li>
+  <li><strong><code>prompts/</code></strong> — P1/P2/P3 prompt files + full guide।</li>
+  <li><strong>Template + worked example</strong> — নিজের style skill লেখার ছাঁচ এবং একটি তৈরি উদাহরণ skill।</li>
+  <li><strong>Docs ও license</strong> — install guide, compatibility evidence, তৈরি documented সীমাবদ্ধতা; আমাদের নিজের skills/docs MIT license-এ। Model বা third-party skill zip-এ নেই।</li>
+</ul>
+
+<h2>২. দ্রুত শুরু — কোন AI-কে কীভাবে দেবেন</h2>
+
+<h3>ক) Agent পথ (Antigravity / Claude Code / Gemini CLI / OpenCode)</h3>
+<ol>
+  <li><code>animation-skills-v0.3.0.zip</code> unzip করুন।</li>
+  <li><code>AGENT-PROMPT.md</code> পুরোটা copy করে agent-কে paste করুন। Agent নিজে zip read করে, skill load করে, count verify করবে (46)।</li>
+  <li>এরপর নিজের <strong>video resource</strong> (file/link) + <strong>topic</strong> দিন।</li>
+  <li>Agent decode → style measurement → Gate 1-এ script+storyboard দেখাবে → আপনি approve করুন → 10 সেকেন্ড demo + side-by-side compare → Gate 2 → voice বেছে নিন → final video।</li>
+</ol>
+
+<h3>খ) Chat পথ (Gemini / Claude web chat — install ছাড়া)</h3>
+<ol>
+  <li>Gemini (<code>gemini.google.com</code>) খুলে video upload করুন → অধ্যায় ৪-এর <strong>P1 prompt</strong> পাঠান → graded report পাবেন।</li>
+  <li>Report copy করে <strong>P2 prompt</strong>-এর <code>&lt;REPORT&gt;</code> জায়গায় বসান → <strong>final SKILL.md</strong> পাবেন; copy করে save করে রাখুন।</li>
+  <li>SKILL.md + <strong>P3 prompt</strong> + নিজের story idea দিলে shot list, image prompt, video prompt, voice/SFX direction পাবেন।</li>
+</ol>
+<p class="small">Chat-এ MP4 render হবে না — P3-এর prompt দিয়ে image/video AI tool-এ বানাতে হবে। Agent থাকলে সরাসরি render হবে (<code>video-style-clone</code> kit)।</p>
+
+<h3>গ) Website পথ (এই machine-এ চলে)</h3>
+<p>Browser-এ <code>http://localhost:3000/reference-style</code> খুলুন → Channel ID দিন → report paste/upload করুন → Generate চাপুন → preview দেখে Download করুন। <strong>সতর্কতা:</strong> local Ollama (8B) এই generation-এ খুব ধীর — test-এ 600 সেকেন্ডেও শেষ হয়নি; fail করলে ক) বা খ) পথ ব্যবহার করুন।</p>
+
+<h2>৩. ধাপে ধাপে পুরো workflow</h2>
+<ol>
+  <li><strong>Video দিন</strong> (file বা link) + নতুন topic। Link থেকে guess করা যাবে না — file না পেলে skill আগেই থামবে।</li>
+  <li><strong>Decode:</strong> scripts frames/motion/cut বের করে <code>DECODE.md</code>-এ shot length, colour hex, caption style মাপে। প্রতিটি line <strong>measured</strong> (মাপা) বা <strong>seen</strong> (দেখা) চিহ্নিত হয়।</li>
+  <li><strong>STYLE.md:</strong> style-এর ১০টি heading (তৈরির পদ্ধতি, pacing, camera, colour, line/texture, shapes, movement, captions, story shape/sound, cannot-match)। Route সিদ্ধান্ত: built-in look নাকি measurements থেকে নতুন style।</li>
+  <li><strong>Gate 1:</strong> ৫ লাইনে style summary + যা match করা যাবে না + script + storyboard — আপনার অনুমোদন ছাড়া এগোবে না।</li>
+  <li><strong>10s demo:</strong> kit দিয়ে প্রথম ১০ সেকেন্ড render → reference-এর সাথে side-by-side compare → সর্বোচ্চ ৩ round fix।</li>
+  <li><strong>Gate 2:</strong> <code>demo.mp4</code> + <code>side_by_side.jpg</code> দেখে অনুমোদন; যা তফাত থাকবে সত্যি করে বলা হবে।</li>
+  <li><strong>Voice:</strong> (ক) নিজের recording — সবচেয়ে ভালো; (খ) Bangla Piper voice (আমাদের app থেকে WAV); (গ) free local TTS (English/Hindi, Kokoro)। Word timing মেপে caption/shot বসানো হয়, guess করে নয়।</li>
+  <li><strong>Final:</strong> বাকি shots → check → snapshot → render → আবার compare → রিপোর্ট (কত row close, কী তফাত থাকল)।</li>
+</ol>
+
+<h3>Clone skill-এর 17 built-in look (নাম ধরে বললেও চলবে, ভিডিও না দিলেও)</h3>
+<p>Rick style, In this town, 3D explainer, blueprint, pixel art, papercut, chalkboard, comic book, stained glass, claymation, hologram, paper pop-up, art deco, one line, silent film, flat vector, watercolour। Reference যদি এগুলোর কোনোটাই না হয়, measurements থেকে নতুন style বানানো হয় — কাছাকাছি look দিয়ে চালিয়ে দেওয়া হয় না।</p>
+
+<h2 class="pagebreak">৪. Prompt গুলো (copy-paste ready)</h2>
+
+<h3>P1 — Video research (Gemini-তে video upload করে paste করুন)</h3>
+<pre>Analyse this animation video using exactly this report structure.
+Rules: (1) Start with an Access log: what you could actually inspect
+(files/frames/timestamps), what you could not, and any gaps. Never claim
+you saw what you did not. (2) Fill all 9 sections: animation style;
+characters; environments; camera language; movement patterns; scene
+structure; lighting &amp; colour; pacing &amp; storytelling; audio observations.
+(3) Grade EVERY claim: OBSERVED (visible, cite the timestamp),
+INFERRED (likely technique + the cue behind it), or UNKNOWN.
+(4) Give concrete values only where observed (palette colours as hex,
+proportions as ratios, hold lengths in seconds); otherwise write UNKNOWN.
+(5) Describe reusable principles, not copies of specific characters,
+artwork, dialogue or music.</pre>
+
+<h3>P2 — Report থেকে final SKILL.md (Claude/Gemini/Antigravity/any AI-তে)</h3>
+<pre>Convert the report below into ONE self-contained, portable SKILL.md that
+any AI can follow to produce original animation in this style.
+Requirements:
+- YAML frontmatter: name = short kebab-case style id; description =
+  one trigger-rich sentence (style + when to use it).
+- Sections: Source evidence summary (access + grade counts) · Style
+  identity · Visual rules (locked palette hexes you invent to fit the
+  observed colour families, outline, shading, proportions) · Characters
+  (2–4 ORIGINAL fictional characters with ids &lt;style-id&gt;-&lt;slug&gt;, never
+  reuse reference names/designs) · Environments (original places with
+  ids + briefs) · Camera language · Motion &amp; timing rules · Lighting
+  states table · Sound &amp; editing · Production workflow (shot list →
+  image prompts → motion prompts → voice → lip-sync → edit → QC) ·
+  Image-prompt and video-prompt templates · Accuracy &amp; originality rules.
+- Preserve honesty: values without observed evidence must be labelled
+  INFERRED or TO CONFIRM — do not invent silently.
+- Keep it concise (~150 lines max) and fully self-contained: a reader
+  with only this file must be able to work in the style.
+- End with an "Excluded" list naming the protected categories you
+  deliberately did NOT copy (reference designs/names/music/dialogue).
+Output ONLY the SKILL.md file content.
+
+REPORT:
+&lt;paste P1 report here&gt;</pre>
+
+<h3>P3 — Final skill থেকে animation production</h3>
+<pre>Follow the attached SKILL.md exactly (palette hexes, proportions, camera
+and motion rules, lighting states, sound/editing conventions; originality
+and accuracy rules included). Story idea: &lt;YOUR STORY IDEA HERE&gt;.
+Deliver, in order:
+1) Logline + beat breakdown (one idea per shot).
+2) Shot list table: shot id · duration · scale · camera move · action ·
+   expression · dialogue line (word-count timed) · subtitle-safe framing.
+3) Per shot: one image-generation prompt (style + palette hexes + lighting
+   state) and one video/motion prompt (camera lock/drift, action with
+   anticipation, holds, stable identity, no morphing/extras).
+4) Voice direction per line (voice intent, emotion, speed) + SFX/BGM cues
+   with offsets.
+5) QC self-check: palette/identity consistent? bilabial closures planned
+   on b/m/p words? holds justified? anything TO CONFIRM (list it, don't hide it).
+Do not introduce characters, colours or rules that are not in the skill.</pre>
+
+<h2>৫. Accuracy protocol (সবচেয়ে জরুরি নিয়ম)</h2>
+<ul>
+  <li><strong>Access log সবার আগে:</strong> আসলে কী দেখা গেছে (file/frame/timestamp), কী দেখা যায়নি — লিখতে হবে। না দেখা video দেখার ভান করা যাবে না।</li>
+  <li><strong>প্রতিটি claim-এ grade:</strong> OBSERVED (timestamp সহ) · INFERRED (কারণ/cue সহ) · UNKNOWN। Grade নীরবে upgrade করা যাবে না।</li>
+  <li><strong>না জানলে TO CONFIRM</strong> লিখতে হবে — বানিয়ে সঠিক মান (hex, অনুপাত, সময়) দেওয়া যাবে না।</li>
+  <li><strong>Principles only:</strong> reference থেকে শুধু reusable নিয়ম নেওয়া হয় (অনুপাত, palette পরিবার, rhythm)। Reference-এর character design, artwork, dialogue, lyrics, music, logo কখনো copy হয় না; output-এর character/setting সব original।</li>
+  <li><strong>Cannot-match সত্যি বলা:</strong> free kit যা পারে না (যেমন আসল মানুষের realistic footage) তা Gate-এ পরিষ্কার বলা হয়; জোর করে চালানো হয় না।</li>
+  <li><strong>100% accuracy-র guarantee কেউ দিতে পারে না</strong> — fidelity নির্ভর করে analyst আসলে কী দেখতে পেরেছে তার উপর। এই protocol সবচেয়ে বেশি fidelity নিশ্চিত করে, ভুয়া নিশ্চয়তা নয়।</li>
+</ul>
+
+<h2>৬. কী হবে না / সীমাবদ্ধতা</h2>
+<ul>
+  <li>Hoob-hu clone হবে না: একই character design/art/music copy হবে না — একই <em>style-এর নিয়ম</em> মেনে নিজের original animation হবে।</li>
+  <li>Real people / realistic AI film style free kit-এ match করা যায় না।</li>
+  <li>Clone kit vertical short (সাধারণত ≤60 সেকেন্ড)-এর জন্য; লম্বা/horizontal production-এর জন্য 45 skills-এর full workflow নিন।</li>
+  <li>Kit-এর প্রথম run-এ একবার internet লাগে (npx package ও font download); এরপর local।</li>
+  <li>Chat AI-তে বড় zip upload-এর সীমা থাকতে পারে — সেক্ষেত্রে unzip করে <code>prompts/</code> ও <code>video-style-clone</code> folder আলাদা করে দিন।</li>
+  <li>Agent load যাচাই: OpenCode live-verified; Claude structural; Antigravity/Gemini CLI-তে এই machine-এ live test হয়নি — সেখানে <code>AGENT-PROMPT.md</code> অনুযায়ী native mechanism-এ load করতে হবে।</li>
+</ul>
+
+<h2>৭. File কোথায় আছে</h2>
+<table>
+  <tr><th>জিনিস</th><th>জায়গা</th></tr>
+  <tr><td>Master zip (v0.3.0) — এটাই ব্যবহার করুন</td><td><code>public-distribution\dist\animation-skills-v0.3.0.zip</code></td></tr>
+  <tr><td>Prompt pack (আলাদা ছোট zip, master-এর ভেতরেও আছে)</td><td><code>public-distribution\dist\ai-skill-prompt-pack-v0.1.0.zip</code></td></tr>
+  <tr><td>45+1 skills source</td><td><code>skills\&lt;id&gt;\SKILL.md</code></td></tr>
+  <tr><td>Clone kit (scripts + starter)</td><td><code>skills\video-style-clone\</code> (zip-এর ভেতরেও)</td></tr>
+  <tr><td>এই গাইডের source (HTML)</td><td><code>docs\master-guide-bn.html</code></td></tr>
+  <tr><td>Website (local)</td><td><code>http://localhost:3000/reference-style</code></td></tr>
+</table>
+
+<p class="small">সংস্করণ: AI Animation Skill Ecosystem v0.3.0 · 46 skills · নিজের skills/docs MIT license-এ; তৃতীয় পক্ষের kit অংশসমূহ সংশ্লিষ্ট license অনুযায়ী ব্যবহৃত।</p>
+
+
+<div class="pagebreak"></div>
+<h2>পরিশিষ্ট — Chat AI Single-File System (English original)</h2>
+<p>নিচের অংশটি <code>ANIMATION-SKILL-SYSTEM.md</code> ফাইলের হুবহু বিষয়বস্তু। এই পুরো PDF-টাই Gemini বা Claude chat-এ upload করলে activation prompt, measurement নিয়ম, P1/P2/P3, template ও example — সব একসাথে পাবে; আলাদা zip খোলার দরকার নেই।</p>
+<hr>
+<h1>ANIMATION FINAL SKILL SYSTEM — single-file system for Gemini / Claude chat (no agent needed)</h1>
+<!--
+HOW TO USE (for the human):
+1. Upload THIS file + your video to Gemini or Claude chat (new conversation).
+2. Paste the ACTIVATION PROMPT below and send your video/topic with it.
+3. The AI will produce: (a) a graded style report, (b) your final SKILL.md,
+   then wait for your story and produce shot list + prompts.
+If the AI cannot access a linked video, upload the video file itself or its
+screenshots/frames and say so in your first message.
+-->
+
+<hr />
+<h2>ACTIVATION PROMPT (copy-paste this to Gemini/Claude, with this file uploaded)</h2>
+<pre><code>You are now operating the Animation Final Skill System defined in the
+uploaded document. Follow it exactly.
+
+When I give you a video (file, link, or frames/screenshots):
+1) Analyse it using the MEASUREMENT DIMENSIONS and P1 format in the document.
+   Produce the graded report first (access log + evidence grades).
+2) Immediately convert that report into ONE final portable SKILL.md using
+   the P2 rules and template in the document. Output the complete SKILL.md,
+   then stop and show it to me.
+When I then give you a story idea:
+3) Using ONLY that final SKILL.md, produce the P3 deliverables (shot list,
+   image prompts, motion prompts, voice/SFX direction, QC self-check).
+If I give you a report text instead of a video, skip step 1.
+If I give you only a style name from the 17 built-in looks, use that row.
+If I give neither video nor style, ask me for one.
+Accuracy protocol in the document is non-negotiable. Begin by confirming:
+&quot;System ready — send video/report/style name.&quot;
+</code></pre>
+<hr />
+<h2>SYSTEM RULES (for the AI operating this file)</h2>
+<h3>Workflow</h3>
+<ol>
+<li><strong>Intake</strong>: video file/link/frames, a pasted report, a named built-in look,
+   or a story only. State your access honestly (what you could actually see).
+   Never claim to have seen a video you could not access; in that case ask for
+   the file or frames and proceed only with what is provided (grade accordingly).</li>
+<li><strong>Measure</strong> (video path): work through the 10 MEASUREMENT DIMENSIONS below
+   from the video/frames. Use P1 to structure the report with grades.</li>
+<li><strong>Final skill</strong> (P2): convert the report into one self-contained SKILL.md
+   using the TEMPLATE below. Principles only; original characters/settings;
+   unknowns labelled TO CONFIRM. Show it to the user and stop (gate).</li>
+<li><strong>Production</strong> (P3): after the user gives a story, apply ONLY the final
+   SKILL.md: shot list → image prompts → motion prompts → voice/SFX →
+   QC self-check. Do not introduce elements outside the skill.</li>
+</ol>
+<h3>MEASUREMENT DIMENSIONS (what to extract from the reference)</h3>
+<p>Mark each finding <code>seen</code> (visible in frames/video) with a timestamp where
+possible; numeric estimates from viewing are <code>inferred</code> unless directly countable.</p>
+<ol>
+<li><strong>How it is made</strong>: drawn, printed, cut-out, 3D, 2D figures in 3D, text.
+   One sentence that would let a stranger draw it.</li>
+<li><strong>Pacing</strong>: median shot length (count cuts over time), cuts per 10 s,
+   what happens in the first 3 seconds.</li>
+<li><strong>Camera</strong>: framing + move for each of the first 6 shots (wide/medium/close;
+   push-in, orbit, pan, still).</li>
+<li><strong>Colour</strong>: dominant hex families + their share, light direction, contrast.</li>
+<li><strong>Lines and texture</strong>: line width/colour, grain, dots, paper, shadows, borders.</li>
+<li><strong>Shapes/characters</strong>: proportions (e.g. head ≈ 1/3 body in dialogue),
+   faces, detail level, background simplification.</li>
+<li><strong>Movement</strong>: smooth or stepped (estimate fps feel), what moves per shot,
+   transition types.</li>
+<li><strong>Captions</strong>: words at a time, position, size, font type, colours, box/outline,
+   appearance animation.</li>
+<li><strong>Story shape &amp; sound</strong>: hook → build-up → turn → ending pattern (no copied
+   words); speech rate; music/SFX character.</li>
+<li><strong>Cannot match</strong>: anything a text/prompt workflow cannot reproduce (real
+    people, realistic footage, specific music). State plainly.</li>
+</ol>
+<p>Route choice: if dimensions 1,4,5,6,8 all clearly fit one BUILT-IN LOOK below,
+use that look's rules <strong>plus</strong> the reference's own colours/captions/pacing.
+Otherwise build a new style from the measurements. Never substitute the nearest
+look for a different reference style.</p>
+<h3>BUILT-IN LOOKS (use when the reference clearly is one, or user names it)</h3>
+<table>
+<thead>
+<tr>
+<th>Look</th>
+<th>Best for</th>
+<th>Signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rick</td>
+<td>absurd true stories</td>
+<td>push-in on face at key word, camera hits</td>
+</tr>
+<tr>
+<td>town (+blocky)</td>
+<td>one strange rule</td>
+<td>two-shots, walking, cliffhanger end</td>
+</tr>
+<tr>
+<td>explainer</td>
+<td>how things work</td>
+<td>one object, slow orbit, cutaway labels</td>
+</tr>
+<tr>
+<td>blueprint</td>
+<td>machines/plans</td>
+<td>draw-on reveal, measured dimension lines</td>
+</tr>
+<tr>
+<td>pixel</td>
+<td>machines, game-like</td>
+<td>big simple shapes, limited detail</td>
+</tr>
+<tr>
+<td>papercut</td>
+<td>folk/history</td>
+<td>layered paper depths, slow sideways camera</td>
+</tr>
+<tr>
+<td>chalkboard</td>
+<td>lessons</td>
+<td>draw-on lines, few objects, big labels</td>
+</tr>
+<tr>
+<td>comic</td>
+<td>action/jokes</td>
+<td>impact words, speech bubbles, camera hits</td>
+</tr>
+<tr>
+<td>stainedglass</td>
+<td>myths/epics</td>
+<td>large simple figures, still camera, one symbol</td>
+</tr>
+<tr>
+<td>claymation</td>
+<td>warm comedy</td>
+<td>stepped 12fps feel, close camera, small gestures</td>
+</tr>
+<tr>
+<td>hologram</td>
+<td>tech/body</td>
+<td>slow turntable object, glow grid</td>
+</tr>
+<tr>
+<td>popup</td>
+<td>kids/fairy tales</td>
+<td>pop-up book staging, page opens per shot</td>
+</tr>
+<tr>
+<td>artdeco</td>
+<td>luxury/1920s</td>
+<td>symmetry, centred subject, title cards</td>
+</tr>
+<tr>
+<td>oneline</td>
+<td>emotional ideas</td>
+<td>continuous line morphs one idea into next</td>
+</tr>
+<tr>
+<td>silentfilm</td>
+<td>old comedy</td>
+<td>title cards, iris in/out</td>
+</tr>
+<tr>
+<td>flatvector</td>
+<td>big ideas/facts</td>
+<td>simple shapes, few colours, gradient skies</td>
+</tr>
+<tr>
+<td>watercolour</td>
+<td>nature/poems</td>
+<td>soft edges, slow camera, light outlines</td>
+</tr>
+</tbody>
+</table>
+<h3>ACCURACY PROTOCOL (non-negotiable)</h3>
+<ul>
+<li>Access log first: exactly what was inspected, gaps stated. Never pretend.</li>
+<li>Grade every claim: OBSERVED (visible + timestamp) / INFERRED (cue stated) /
+  UNKNOWN. Never upgrade silently.</li>
+<li>Concrete values (hex, ratios, seconds) only where observed; otherwise
+  write UNKNOWN or TO CONFIRM. Estimates from viewing are labelled inferences.</li>
+<li>Principles only: never reproduce reference characters, designs, artwork,
+  dialogue, lyrics, music or logos. Output characters/settings are original.</li>
+<li>End every final SKILL.md with an "Excluded" list (protected categories
+  deliberately not copied) and a short self-check.</li>
+</ul>
+<h3>HARD LIMITS (say these plainly when relevant)</h3>
+<ul>
+<li>In chat you cannot run local scripts or render MP4. Your measurements come
+  from viewing the uploaded video/frames; numeric values are careful estimates.</li>
+<li>Rendering an actual MP4 or running decode scripts requires an agent
+  environment (the master zip's <code>video-style-clone</code> skill) — if the user asks
+  for an MP4 here, deliver prompts + shot list and say so.</li>
+</ul>
+<hr />
+<h2>P1 — VIDEO RESEARCH PROMPT</h2>
+<pre><code>Analyse this animation video using exactly this report structure.
+Rules: (1) Start with an Access log: what you could actually inspect
+(files/frames/timestamps), what you could not, and any gaps. Never claim
+you saw what you did not. (2) Fill all 9 sections: animation style;
+characters; environments; camera language; movement patterns; scene
+structure; lighting &amp; colour; pacing &amp; storytelling; audio observations.
+(3) Grade EVERY claim: OBSERVED (visible, cite the timestamp),
+INFERRED (likely technique + the cue behind it), or UNKNOWN.
+(4) Give concrete values only where observed (palette colours as hex,
+proportions as ratios, hold lengths in seconds); otherwise write UNKNOWN.
+(5) Describe reusable principles, not copies of specific characters,
+artwork, dialogue or music.
+</code></pre>
+<h2>P2 — REPORT → FINAL SKILL.md PROMPT</h2>
+<pre><code>Convert the report below into ONE self-contained, portable SKILL.md that
+any AI can follow to produce original animation in this style.
+Requirements:
+- YAML frontmatter: name = short kebab-case style id; description =
+  one trigger-rich sentence (style + when to use it).
+- Sections: Source evidence summary (access + grade counts) · Style
+  identity · Visual rules (locked palette hexes you invent to fit the
+  observed colour families, outline, shading, proportions) · Characters
+  (2–4 ORIGINAL fictional characters with ids &lt;style-id&gt;-&lt;slug&gt;, never
+  reuse reference names/designs) · Environments (original places with
+  ids + briefs) · Camera language · Motion &amp; timing rules · Lighting
+  states table · Sound &amp; editing · Production workflow (shot list →
+  image prompts → motion prompts → voice → lip-sync → edit → QC) ·
+  Image-prompt and video-prompt templates · Accuracy &amp; originality rules.
+- Preserve honesty: values without observed evidence must be labelled
+  INFERRED or TO CONFIRM — do not invent silently.
+- Keep it concise (~150 lines max) and fully self-contained: a reader
+  with only this file must be able to work in the style.
+- End with an &quot;Excluded&quot; list naming the protected categories you
+  deliberately did NOT copy (reference designs/names/music/dialogue).
+Output ONLY the SKILL.md file content.
+
+REPORT:
+&lt;paste P1 report here&gt;
+</code></pre>
+<h2>FINAL SKILL TEMPLATE (fill this shape in P2 output)</h2>
+<pre><code class="language-markdown">---
+name: {kebab-style-name}
+description: {style + when to use it, one sentence}
+---
+
+# {Style Name} — Style Skill
+
+## Source evidence (summary)
+- Source: {video/report, analyst, date} · Access: {what was inspected, gaps}
+- Grades: OBSERVED {n} · INFERRED {n} · UNKNOWN {n}
+
+## Style identity
+{one paragraph: feel, pace, humour}
+
+## Visual rules
+- Palette (locked): primary {hex} · secondary {hex} · accent {hex} · sky {hex} · ground {hex}
+- Colours per scene: {count} · Outline: {colour/weight} · Shading: {type}
+- Proportions: {e.g. heads ≈ 1/3 body in dialogue framing}
+
+## Characters (original)
+| ID | Who | Look principles | Default expression | Voice |
+|---|---|---|---|---|
+| {style}-{slug} | {name, type, role} | {silhouette, palette role} | {expression} | {voice intent} |
+
+## Environments (original)
+| ID | Place | Brief (key shapes, light source, low-detail zones) |
+|---|---|---|
+
+## Camera language
+- Shot scales: {usage} · Movement: {allowed moves} · Transitions: {types}
+- Axis/eyeline: {screen-direction grammar}
+
+## Motion &amp; timing rules
+- Exposure feel: {e.g. stepped on twos} · Contacts: {plant/no-slide}
+- Anticipation/follow-through: {habits} · Holds: {reaction lengths}
+
+## Lighting states
+| State | Key | Shadow floor | Practicals | Mood |
+
+## Sound &amp; editing
+- Voices: {defaults} · Music: {bed, ducking} · SFX: {family}
+- Editing rhythm: {cadence, holds, cards} · Subtitles: {budget}
+
+## Production workflow
+story beat → shot list → key poses → image prompts → motion prompts →
+voice → lip-sync (bilabial closures) → edit + subtitles → QC
+
+## Prompt templates
+Image: &quot;{scale} of {subject} in {place}, {style}, palette {hexes}, {lighting}, no text&quot;
+Video: &quot;{camera}, {action} with {motion rules}, hold {length}, stable identity, no morphing/extras&quot;
+
+## Accuracy &amp; originality rules
+- Only values stated above; anything else TO CONFIRM, never invented silently.
+- New characters original, ids {style}-&lt;slug&gt;; palette/proportions consistent.
+
+## Excluded (never copied from reference)
+- {reference characters/designs, artwork, dialogue, music, logos — as applicable}
+</code></pre>
+<h2>EXAMPLE FINAL SKILL (worked example — replace values with measured ones)</h2>
+<pre><code class="language-markdown">---
+name: demo-pixel-diary-style
+description: Cozy diary-style mini animation — limited-palette flat vector, stepped motion on twos, locked camera with diary transitions, gentle piano + page-turn sound. Use when producing short cozy diary episodes with Niko (robot mouse), Oma (hedgehog baker) and Suki (paper crane).
+---
+
+# Demo Pixel Diary Style (worked example)
+
+## Style identity
+Warm quiet diary episodes: one small moment per episode, gentle humour, long reaction holds.
+
+## Visual rules
+- Palette (locked): primary #D97742 · secondary #F2D492 · accent #C94F6D · sky #BFE3DD · ground #A78B5F
+- Max ~8 colours per scene; outline warm dark #3B2F2F medium; flat shading
+- Proportions: heads ≈ 1/3 body in dialogue framing; big silhouettes, tiny features
+
+## Characters (original)
+- demo-pixel-diary-niko — Niko, robot mouse with diary satchel, lead, curious; childlike voice
+- demo-pixel-diary-oma — Oma, hedgehog baker, supporting, warm; warm elderly voice
+- demo-pixel-diary-suki — Suki, paper crane delivering diary pages, cheerful; gentle young voice
+
+## Environments (original)
+- demo-pixel-diary-bakery — bakery corner, window screen-left (morning light)
+- demo-pixel-diary-deskroom — diary desk room, lamp practical
+- demo-pixel-diary-market-lane — side-elevation lane, flat ground band for walks
+
+## Camera · Motion · Lighting · Sound
+- Locked-off default; slow drift only on diary-page transitions; map inserts ≤2s
+- Stepped cycles on twos; visible plants; anticipation dips; reaction holds 0.6–1s+
+- Lighting states: morning-soft / warm interior / dusk-amber (faces always readable)
+- Soft piano bed ducked under dialogue; page-turn SFX; diary text-card open/close
+
+## Prompt templates
+Image: &quot;{scale} of {subject} in {place}, flat vector cozy diary style, palette #D97742 #F2D492 #C94F6D, morning window light from left, no text&quot;
+Video: &quot;locked camera, {action} stepped on twos, anticipation dip, hold reaction 1s, stable identity, no extras&quot;
+
+## Excluded
+- Reference characters/designs, artwork, dialogue and music (examples only; invent originals)
+</code></pre>
+<h2>P3 — SKILL → ANIME PRODUCTION PROMPT</h2>
+<pre><code>Follow the attached SKILL.md exactly (palette hexes, proportions, camera
+and motion rules, lighting states, sound/editing conventions; originality
+and accuracy rules included). Story idea: &lt;YOUR STORY IDEA HERE&gt;.
+Deliver, in order:
+1) Logline + beat breakdown (one idea per shot).
+2) Shot list table: shot id · duration · scale · camera move · action ·
+   expression · dialogue line (word-count timed) · subtitle-safe framing.
+3) Per shot: one image-generation prompt (style + palette hexes + lighting
+   state) and one video/motion prompt (camera lock/drift, action with
+   anticipation, holds, stable identity, no morphing/extras).
+4) Voice direction per line (voice intent, emotion, speed) + SFX/BGM cues
+   with offsets.
+5) QC self-check: palette/identity consistent? bilabial closures planned
+   on b/m/p words? holds justified? anything TO CONFIRM (list it, don't hide it).
+Do not introduce characters, colours or rules that are not in the skill.
+</code></pre>
+<hr />
+<p><em>End of system file. Human reminder: upload this one file + your video to
+Gemini/Claude, paste the ACTIVATION PROMPT, then give video → story in order.</em></p></body></html>

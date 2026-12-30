@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-animation-skills.example/schemas/reference-analysis-input.json",
+  "title": "External Reference Analysis Input",
+  "type": "object",
+  "required": ["title", "accessLog", "sections"],
+  "properties": {
+    "title": { "type": "string", "minLength": 1 },
+    "source": { "type": "string", "description": "Originating tool/agent/person, e.g. claude, gemini, human-analyst" },
+    "accessLog": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["source", "access"],
+        "properties": {
+          "source": { "type": "string" },
+          "access": { "enum": ["full_watch", "frames_only", "screenshots", "description_only"] },
+          "inspected": { "type": "string", "description": "Timestamps/frames actually inspected" },
+          "unavailable": { "type": "string" }
+        }
+      }
+    },
+    "sections": {
+      "type": "object",
+      "description": "Nine analysis dimensions; each holds graded claims",
+      "properties": {
+        "animationStyle": { "$ref": "#/$defs/claimList" },
+        "characters": { "$ref": "#/$defs/claimList" },
+        "environments": { "$ref": "#/$defs/claimList" },
+        "cameraLanguage": { "$ref": "#/$defs/claimList" },
+        "movementPatterns": { "$ref": "#/$defs/claimList" },
+        "sceneStructure": { "$ref": "#/$defs/claimList" },
+        "lightingAndColor": { "$ref": "#/$defs/claimList" },
+        "pacingAndStorytelling": { "$ref": "#/$defs/claimList" },
+        "audioObservations": { "$ref": "#/$defs/claimList" }
+      }
+    }
+  },
+  "$defs": {
+    "claimList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim", "grade"],
+        "properties": {
+          "claim": { "type": "string", "minLength": 1 },
+          "grade": { "enum": ["observed", "inferred", "unknown"] },
+          "evidence": { "type": "string", "description": "Frame/time citation for observed claims" }
+        }
+      }
+    }
+  }
+}

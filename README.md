@@ -1,0 +1,28 @@
+# Animation Skill Made Guide
+
+AI দিয়ে animation skill বানানোর সম্পূর্ণ প্যাকেজ — এক zip/file থেকে video reference → final style skill → animation production।
+
+## শুরু করুন (যেকোনো একটা পথ নিন)
+
+- **মানুষের জন্য বাংলা গাইড (PDF):** `docs/ANIMATION-ALL-IN-ONE-BN.pdf` — সবকিছু এক PDF-এ
+- **Gemini/Claude chat-এর জন্য (agent লাগবে না):** `ANIMATION-SKILL-SYSTEM.md` upload করুন + video দিন; ভেতরের activation prompt paste করুন
+- **Agent-এর জন্য (Antigravity / Claude Code / Gemini CLI / OpenCode):** `START-HERE.md` পড়ুন, `AGENT-PROMPT.md` paste করুন — skills load হয়ে যাবে
+
+## ভেতরে যা আছে
+
+| পথ | যা আছে |
+|---|---|
+| `skills/` | 46 professional animation skills (`video-style-clone` decode/render kit সহ) |
+| `ANIMATION-SKILL-SYSTEM.md` | Chat AI-এর জন্য single-file system (activation + P1/P2/P3 + template + example) |
+| `ai-prompt-pack/` | P1/P2/P3 prompt files (video research → final skill → anime) |
+| `docs/` | সব guide — বাংলা master guide (HTML + PDF), install guide, prompt guides |
+| `templates/` + `examples/` | Style skill template ও worked example final skill |
+| `START-HERE.md`, `AGENT-PROMPT.md`, `opencode.jsonc` | Install/entrypoints |
+
+## নিয়ম
+
+- Free/local-first; paid API নিজে configure না করলে call হবে না; model bundled নয়।
+- Accuracy protocol: evidence grade (OBSERVED/INFERRED/UNKNOWN), access log, TO CONFIRM — বানানো কথা নয়। Principles only; reference-এর character/art/music copy হয় না।
+- License: MIT (নিজের skills/docs)।
+
+Future upgrade: এই repo-তে commit করে যুক্ত/পরিবর্তন করুন — git history-ই upgrade track রাখবে।

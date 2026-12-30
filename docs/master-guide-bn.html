@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>অ্যানিমেশন মাস্টার গাইড — এক zip থেকে ভিডিও → ফাইনাল স্কিল → অ্যানিমে</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 17mm 16mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Hind Siliguri", "Noto Sans Bengali", "Nirmala UI", sans-serif; color: #1c2333; font-size: 14.5px; line-height: 1.75; margin: 0; }
+  h1 { font-size: 27px; line-height: 1.3; margin: 0 0 6px; color: #14213d; }
+  .sub { color: #5a6478; font-size: 15px; margin: 0 0 22px; }
+  h2 { font-size: 20px; margin: 30px 0 8px; padding-bottom: 5px; border-bottom: 2px solid #e8a33d; color: #14213d; break-after: avoid; }
+  h3 { font-size: 16.5px; margin: 20px 0 4px; color: #24365e; break-after: avoid; }
+  p, li { margin: 4px 0; }
+  ul, ol { margin: 6px 0 10px; padding-left: 24px; }
+  code, pre { font-family: Consolas, "Courier New", monospace; }
+  code { background: #f1efe9; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  pre { background: #f6f4ee; border: 1px solid #ddd5c2; border-radius: 8px; padding: 12px 14px; font-size: 12px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; direction: ltr; text-align: left; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 16px; font-size: 13.5px; }
+  th, td { border: 1px solid #cfd3dd; padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: #14213d; color: #fff; }
+  .note { background: #fdf6e7; border: 1px solid #e8a33d; border-radius: 8px; padding: 12px 16px; margin: 14px 0; }
+  .small { color: #5a6478; font-size: 13px; }
+  .pagebreak { break-before: page; }
+</style>
+</head>
+<body>
+
+<h1>অ্যানিমেশন মাস্টার গাইড</h1>
+<p class="sub">এক zip থেকে ভিডিও → ফাইনাল স্কিল → অ্যানিমে &nbsp;|&nbsp; AI Animation Skill Ecosystem v0.3.0 (বাংলা গাইড)</p>
+
+<div class="note"><strong>মূল কথা:</strong> আপনার লাগবে একটাই ফাইল — <code>animation-skills-v0.3.0.zip</code>। এই zip-টা Gemini / Claude / Antigravity / যেকোনো agent বা AI-কে দিলেই চলবে। তারপর video দিলে সে style decode করে আপনার <strong>final skill</strong> বানাবে; এরপর story দিলে ঐ skill ব্যবহার করে animation-এর shot list ও prompts (বা সরাসরি render) পাবেন।</div>
+
+<h2>১. এই zip-এ যা যা আছে</h2>
+<ul>
+  <li><strong>46 professional skills</strong> — director, script (বাংলা/English), storyboard, character design ও identity-lock, rigging ও IK, backgrounds, voice (Piper English + Bangla), lip-sync, sound, editing, QC, rendering — OpenCode ও Claude layout দুটোতেই।</li>
+  <li><strong><code>video-style-clone</code> skill (executable)</strong> — video decode করার Python scripts (<code>decode.py</code>, <code>compare.py</code>), HyperFrames/Three.js starter render kit, 17 built-in look + নতুন style বানানোর নিয়ম।</li>
+  <li><strong><code>START-HERE.md</code> ও <code>AGENT-PROMPT.md</code></strong> — zip থেকে agent কীভাবে install/load করবে তার বিস্তারিত নির্দেশনা।</li>
+  <li><strong><code>prompts/</code></strong> — P1/P2/P3 prompt files + full guide।</li>
+  <li><strong>Template + worked example</strong> — নিজের style skill লেখার ছাঁচ এবং একটি তৈরি উদাহরণ skill।</li>
+  <li><strong>Docs ও license</strong> — install guide, compatibility evidence, তৈরি documented সীমাবদ্ধতা; আমাদের নিজের skills/docs MIT license-এ। Model বা third-party skill zip-এ নেই।</li>
+</ul>
+
+<h2>২. দ্রুত শুরু — কোন AI-কে কীভাবে দেবেন</h2>
+
+<h3>ক) Agent পথ (Antigravity / Claude Code / Gemini CLI / OpenCode)</h3>
+<ol>
+  <li><code>animation-skills-v0.3.0.zip</code> unzip করুন।</li>
+  <li><code>AGENT-PROMPT.md</code> পুরোটা copy করে agent-কে paste করুন। Agent নিজে zip read করে, skill load করে, count verify করবে (46)।</li>
+  <li>এরপর নিজের <strong>video resource</strong> (file/link) + <strong>topic</strong> দিন।</li>
+  <li>Agent decode → style measurement → Gate 1-এ script+storyboard দেখাবে → আপনি approve করুন → 10 সেকেন্ড demo + side-by-side compare → Gate 2 → voice বেছে নিন → final video।</li>
+</ol>
+
+<h3>খ) Chat পথ (Gemini / Claude web chat — install ছাড়া)</h3>
+<ol>
+  <li>Gemini (<code>gemini.google.com</code>) খুলে video upload করুন → অধ্যায় ৪-এর <strong>P1 prompt</strong> পাঠান → graded report পাবেন।</li>
+  <li>Report copy করে <strong>P2 prompt</strong>-এর <code>&lt;REPORT&gt;</code> জায়গায় বসান → <strong>final SKILL.md</strong> পাবেন; copy করে save করে রাখুন।</li>
+  <li>SKILL.md + <strong>P3 prompt</strong> + নিজের story idea দিলে shot list, image prompt, video prompt, voice/SFX direction পাবেন।</li>
+</ol>
+<p class="small">Chat-এ MP4 render হবে না — P3-এর prompt দিয়ে image/video AI tool-এ বানাতে হবে। Agent থাকলে সরাসরি render হবে (<code>video-style-clone</code> kit)।</p>
+
+<h3>গ) Website পথ (এই machine-এ চলে)</h3>
+<p>Browser-এ <code>http://localhost:3000/reference-style</code> খুলুন → Channel ID দিন → report paste/upload করুন → Generate চাপুন → preview দেখে Download করুন। <strong>সতর্কতা:</strong> local Ollama (8B) এই generation-এ খুব ধীর — test-এ 600 সেকেন্ডেও শেষ হয়নি; fail করলে ক) বা খ) পথ ব্যবহার করুন।</p>
+
+<h2>৩. ধাপে ধাপে পুরো workflow</h2>
+<ol>
+  <li><strong>Video দিন</strong> (file বা link) + নতুন topic। Link থেকে guess করা যাবে না — file না পেলে skill আগেই থামবে।</li>
+  <li><strong>Decode:</strong> scripts frames/motion/cut বের করে <code>DECODE.md</code>-এ shot length, colour hex, caption style মাপে। প্রতিটি line <strong>measured</strong> (মাপা) বা <strong>seen</strong> (দেখা) চিহ্নিত হয়।</li>
+  <li><strong>STYLE.md:</strong> style-এর ১০টি heading (তৈরির পদ্ধতি, pacing, camera, colour, line/texture, shapes, movement, captions, story shape/sound, cannot-match)। Route সিদ্ধান্ত: built-in look নাকি measurements থেকে নতুন style।</li>
+  <li><strong>Gate 1:</strong> ৫ লাইনে style summary + যা match করা যাবে না + script + storyboard — আপনার অনুমোদন ছাড়া এগোবে না।</li>
+  <li><strong>10s demo:</strong> kit দিয়ে প্রথম ১০ সেকেন্ড render → reference-এর সাথে side-by-side compare → সর্বোচ্চ ৩ round fix।</li>
+  <li><strong>Gate 2:</strong> <code>demo.mp4</code> + <code>side_by_side.jpg</code> দেখে অনুমোদন; যা তফাত থাকবে সত্যি করে বলা হবে।</li>
+  <li><strong>Voice:</strong> (ক) নিজের recording — সবচেয়ে ভালো; (খ) Bangla Piper voice (আমাদের app থেকে WAV); (গ) free local TTS (English/Hindi, Kokoro)। Word timing মেপে caption/shot বসানো হয়, guess করে নয়।</li>
+  <li><strong>Final:</strong> বাকি shots → check → snapshot → render → আবার compare → রিপোর্ট (কত row close, কী তফাত থাকল)।</li>
+</ol>
+
+<h3>Clone skill-এর 17 built-in look (নাম ধরে বললেও চলবে, ভিডিও না দিলেও)</h3>
+<p>Rick style, In this town, 3D explainer, blueprint, pixel art, papercut, chalkboard, comic book, stained glass, claymation, hologram, paper pop-up, art deco, one line, silent film, flat vector, watercolour। Reference যদি এগুলোর কোনোটাই না হয়, measurements থেকে নতুন style বানানো হয় — কাছাকাছি look দিয়ে চালিয়ে দেওয়া হয় না।</p>
+
+<h2 class="pagebreak">৪. Prompt গুলো (copy-paste ready)</h2>
+
+<h3>P1 — Video research (Gemini-তে video upload করে paste করুন)</h3>
+<pre>Analyse this animation video using exactly this report structure.
+Rules: (1) Start with an Access log: what you could actually inspect
+(files/frames/timestamps), what you could not, and any gaps. Never claim
+you saw what you did not. (2) Fill all 9 sections: animation style;
+characters; environments; camera language; movement patterns; scene
+structure; lighting &amp; colour; pacing &amp; storytelling; audio observations.
+(3) Grade EVERY claim: OBSERVED (visible, cite the timestamp),
+INFERRED (likely technique + the cue behind it), or UNKNOWN.
+(4) Give concrete values only where observed (palette colours as hex,
+proportions as ratios, hold lengths in seconds); otherwise write UNKNOWN.
+(5) Describe reusable principles, not copies of specific characters,
+artwork, dialogue or music.</pre>
+
+<h3>P2 — Report থেকে final SKILL.md (Claude/Gemini/Antigravity/any AI-তে)</h3>
+<pre>Convert the report below into ONE self-contained, portable SKILL.md that
+any AI can follow to produce original animation in this style.
+Requirements:
+- YAML frontmatter: name = short kebab-case style id; description =
+  one trigger-rich sentence (style + when to use it).
+- Sections: Source evidence summary (access + grade counts) · Style
+  identity · Visual rules (locked palette hexes you invent to fit the
+  observed colour families, outline, shading, proportions) · Characters
+  (2–4 ORIGINAL fictional characters with ids &lt;style-id&gt;-&lt;slug&gt;, never
+  reuse reference names/designs) · Environments (original places with
+  ids + briefs) · Camera language · Motion &amp; timing rules · Lighting
+  states table · Sound &amp; editing · Production workflow (shot list →
+  image prompts → motion prompts → voice → lip-sync → edit → QC) ·
+  Image-prompt and video-prompt templates · Accuracy &amp; originality rules.
+- Preserve honesty: values without observed evidence must be labelled
+  INFERRED or TO CONFIRM — do not invent silently.
+- Keep it concise (~150 lines max) and fully self-contained: a reader
+  with only this file must be able to work in the style.
+- End with an "Excluded" list naming the protected categories you
+  deliberately did NOT copy (reference designs/names/music/dialogue).
+Output ONLY the SKILL.md file content.
+
+REPORT:
+&lt;paste P1 report here&gt;</pre>
+
+<h3>P3 — Final skill থেকে animation production</h3>
+<pre>Follow the attached SKILL.md exactly (palette hexes, proportions, camera
+and motion rules, lighting states, sound/editing conventions; originality
+and accuracy rules included). Story idea: &lt;YOUR STORY IDEA HERE&gt;.
+Deliver, in order:
+1) Logline + beat breakdown (one idea per shot).
+2) Shot list table: shot id · duration · scale · camera move · action ·
+   expression · dialogue line (word-count timed) · subtitle-safe framing.
+3) Per shot: one image-generation prompt (style + palette hexes + lighting
+   state) and one video/motion prompt (camera lock/drift, action with
+   anticipation, holds, stable identity, no morphing/extras).
+4) Voice direction per line (voice intent, emotion, speed) + SFX/BGM cues
+   with offsets.
+5) QC self-check: palette/identity consistent? bilabial closures planned
+   on b/m/p words? holds justified? anything TO CONFIRM (list it, don't hide it).
+Do not introduce characters, colours or rules that are not in the skill.</pre>
+
+<h2>৫. Accuracy protocol (সবচেয়ে জরুরি নিয়ম)</h2>
+<ul>
+  <li><strong>Access log সবার আগে:</strong> আসলে কী দেখা গেছে (file/frame/timestamp), কী দেখা যায়নি — লিখতে হবে। না দেখা video দেখার ভান করা যাবে না।</li>
+  <li><strong>প্রতিটি claim-এ grade:</strong> OBSERVED (timestamp সহ) · INFERRED (কারণ/cue সহ) · UNKNOWN। Grade নীরবে upgrade করা যাবে না।</li>
+  <li><strong>না জানলে TO CONFIRM</strong> লিখতে হবে — বানিয়ে সঠিক মান (hex, অনুপাত, সময়) দেওয়া যাবে না।</li>
+  <li><strong>Principles only:</strong> reference থেকে শুধু reusable নিয়ম নেওয়া হয় (অনুপাত, palette পরিবার, rhythm)। Reference-এর character design, artwork, dialogue, lyrics, music, logo কখনো copy হয় না; output-এর character/setting সব original।</li>
+  <li><strong>Cannot-match সত্যি বলা:</strong> free kit যা পারে না (যেমন আসল মানুষের realistic footage) তা Gate-এ পরিষ্কার বলা হয়; জোর করে চালানো হয় না।</li>
+  <li><strong>100% accuracy-র guarantee কেউ দিতে পারে না</strong> — fidelity নির্ভর করে analyst আসলে কী দেখতে পেরেছে তার উপর। এই protocol সবচেয়ে বেশি fidelity নিশ্চিত করে, ভুয়া নিশ্চয়তা নয়।</li>
+</ul>
+
+<h2>৬. কী হবে না / সীমাবদ্ধতা</h2>
+<ul>
+  <li>Hoob-hu clone হবে না: একই character design/art/music copy হবে না — একই <em>style-এর নিয়ম</em> মেনে নিজের original animation হবে।</li>
+  <li>Real people / realistic AI film style free kit-এ match করা যায় না।</li>
+  <li>Clone kit vertical short (সাধারণত ≤60 সেকেন্ড)-এর জন্য; লম্বা/horizontal production-এর জন্য 45 skills-এর full workflow নিন।</li>
+  <li>Kit-এর প্রথম run-এ একবার internet লাগে (npx package ও font download); এরপর local।</li>
+  <li>Chat AI-তে বড় zip upload-এর সীমা থাকতে পারে — সেক্ষেত্রে unzip করে <code>prompts/</code> ও <code>video-style-clone</code> folder আলাদা করে দিন।</li>
+  <li>Agent load যাচাই: OpenCode live-verified; Claude structural; Antigravity/Gemini CLI-তে এই machine-এ live test হয়নি — সেখানে <code>AGENT-PROMPT.md</code> অনুযায়ী native mechanism-এ load করতে হবে।</li>
+</ul>
+
+<h2>৭. File কোথায় আছে</h2>
+<table>
+  <tr><th>জিনিস</th><th>জায়গা</th></tr>
+  <tr><td>Master zip (v0.3.0) — এটাই ব্যবহার করুন</td><td><code>public-distribution\dist\animation-skills-v0.3.0.zip</code></td></tr>
+  <tr><td>Prompt pack (আলাদা ছোট zip, master-এর ভেতরেও আছে)</td><td><code>public-distribution\dist\ai-skill-prompt-pack-v0.1.0.zip</code></td></tr>
+  <tr><td>45+1 skills source</td><td><code>skills\&lt;id&gt;\SKILL.md</code></td></tr>
+  <tr><td>Clone kit (scripts + starter)</td><td><code>skills\video-style-clone\</code> (zip-এর ভেতরেও)</td></tr>
+  <tr><td>এই গাইডের source (HTML)</td><td><code>docs\master-guide-bn.html</code></td></tr>
+  <tr><td>Website (local)</td><td><code>http://localhost:3000/reference-style</code></td></tr>
+</table>
+
+<p class="small">সংস্করণ: AI Animation Skill Ecosystem v0.3.0 · 46 skills · নিজের skills/docs MIT license-এ; তৃতীয় পক্ষের kit অংশসমূহ সংশ্লিষ্ট license অনুযায়ী ব্যবহৃত।</p>
+
+</body>
+</html>
