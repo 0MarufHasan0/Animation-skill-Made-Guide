@@ -2,6 +2,12 @@
 
 AI দিয়ে animation skill বানানোর সম্পূর্ণ প্যাকেজ — এক zip/file থেকে video reference → final style skill → animation production।
 
+## Download — সরাসরি ডাউনলোড করুন
+
+- **সবকিছু এক PDF (বাংলা গাইড):** [ANIMATION-ALL-IN-ONE-BN.pdf](https://github.com/0MarufHasan0/Animation-skill-Made-Guide/raw/refs/heads/main/docs/ANIMATION-ALL-IN-ONE-BN.pdf)
+- **Master Skill Zip (46 skills — Gemini/Claude/Agent-কে দেওয়ার জন্য):** [animation-skills-v0.3.1.zip](https://github.com/0MarufHasan0/Animation-skill-Made-Guide/raw/refs/heads/main/releases/animation-skills-v0.3.1.zip)
+- **Prompt Pack Zip (P1/P2/P3 আলাদা ফাইল):** [ai-skill-prompt-pack-v0.1.0.zip](https://github.com/0MarufHasan0/Animation-skill-Made-Guide/raw/refs/heads/main/releases/ai-skill-prompt-pack-v0.1.0.zip)
+
 ## শুরু করুন (যেকোনো একটা পথ নিন)
 
 - **মানুষের জন্য বাংলা গাইড (PDF):** `docs/ANIMATION-ALL-IN-ONE-BN.pdf` — সবকিছু এক PDF-এ
