@@ -3,6 +3,10 @@
 Format follows Keep a Changelog loosely; versions are ecosystem semver
 (see `docs/VERSIONING.md`).
 
+## [0.4.0] — 2026-12-30
+- New specialist skill `reference-video-skill`: builds a bangla-cartoon-short-style skill FOLDER (lean SKILL.md + references/STYLE.md measured bible + example.json + adapted scripts/render.py) from any reference video. Includes STYLE template, shots schema, and a generic Pillow renderer template.
+- Claude kit: `claude-reference-skill-kit` zip (builder skill + exemplar folder + CLAUDE-SETUP) and Bangla PDF guide for Claude Code/chat use.
+
 ## [0.3.1] — 2026-12-30
 - Chat-AI single-file system (`chat-ai/ANIMATION-SKILL-SYSTEM.md` in zip): one uploadable file for Gemini/Claude chat with NO agent needed — activation prompt + measurement dimensions + P1/P2/P3 + template + worked example + accuracy protocol. Video in → final SKILL.md out.
 

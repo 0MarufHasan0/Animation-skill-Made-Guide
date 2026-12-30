@@ -15,7 +15,7 @@ Paste the whole `AGENT-PROMPT.md` into your agent. It will:
 ## For the human
 
 - Skills: `opencode/skills/` (OpenCode layout) and `.claude/skills/`
-  (Claude-compatible layout) — same 46 skills, two folder shapes.
+  (Claude-compatible layout) — same 47 skills, two folder shapes.
 - No-agent chat path: upload `chat-ai/ANIMATION-SKILL-SYSTEM.md` (single file:
   activation prompt + measurement rules + P1/P2/P3 + template + example) plus
   your video to Gemini/Claude chat — no install, no unzip needed.
@@ -41,7 +41,7 @@ You only need **this one zip**:
 4. Give it your **story**. Using that final skill it produces the shot list +
    image/video prompts (P3) — or renders the short directly with the clone kit.
 
-Everything needed is inside: 46 skills, decode/compare scripts, render kit,
+Everything needed is inside: 47 skills, decode/compare scripts, render kit,
 prompt pack (`prompts/`, incl. `prompts/ai-pack/` P1/P2/P3 files), template +
 worked example. No paid APIs; the kit's first run needs internet once (npx/fonts).
 
