@@ -3,6 +3,9 @@
 Format follows Keep a Changelog loosely; versions are ecosystem semver
 (see `docs/VERSIONING.md`).
 
+## [0.4.1] — 2026-12-30
+- One-zip Claude entrypoint: `00-CLAUDE-START.md` (video → folder skill → script → video contract), `bangla-cartoon-short` exemplar folder under `examples/`, and the all-in-one Bangla PDF inside the zip (`docs/`). Give Claude this one zip + a video.
+
 ## [0.4.0] — 2026-12-30
 - New specialist skill `reference-video-skill`: builds a bangla-cartoon-short-style skill FOLDER (lean SKILL.md + references/STYLE.md measured bible + example.json + adapted scripts/render.py) from any reference video. Includes STYLE template, shots schema, and a generic Pillow renderer template.
 - Claude kit: `claude-reference-skill-kit` zip (builder skill + exemplar folder + CLAUDE-SETUP) and Bangla PDF guide for Claude Code/chat use.

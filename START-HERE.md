@@ -19,6 +19,8 @@ Paste the whole `AGENT-PROMPT.md` into your agent. It will:
 - No-agent chat path: upload `chat-ai/ANIMATION-SKILL-SYSTEM.md` (single file:
   activation prompt + measurement rules + P1/P2/P3 + template + example) plus
   your video to Gemini/Claude chat — no install, no unzip needed.
+- Claude one-zip workflow: give THIS zip to Claude with `00-CLAUDE-START.md`
+  first — video in → folder skill out → script in → video render out.
 - Prompts: `prompts/AI-SKILL-PROMPTS.md` — the 3-prompt chain
   (video research → final SKILL.md → anime production) for Gemini/Claude/Antigravity chats.
 - Template: `templates/style-skill-template.md`.

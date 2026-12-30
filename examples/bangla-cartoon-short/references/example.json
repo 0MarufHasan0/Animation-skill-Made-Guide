@@ -1,0 +1,108 @@
+{
+ "title": "মাছ ধরার ওস্তাদ",
+ "shots": [
+  {
+   "duration": 4,
+   "characters": [
+    {
+     "x": 200,
+     "color": "#d9924b",
+     "scale": 0.9
+    },
+    {
+     "x": 520,
+     "color": "#5786ae",
+     "scale": 0.9
+    }
+   ],
+   "zoom": 1.07
+  },
+  {
+   "duration": 3.5,
+   "characters": [
+    {
+     "x": 200,
+     "color": "#d9924b",
+     "talk": true,
+     "mood": "smug"
+    },
+    {
+     "x": 520,
+     "color": "#5786ae"
+    }
+   ],
+   "water": true
+  },
+  {
+   "duration": 3,
+   "characters": [
+    {
+     "x": 360,
+     "scale": 1.6,
+     "mood": "smug",
+     "talk": true
+    }
+   ],
+   "water": true
+  },
+  {
+   "duration": 3.5,
+   "characters": [
+    {
+     "x": 200,
+     "color": "#d9924b"
+    },
+    {
+     "x": 520,
+     "color": "#5786ae",
+     "mood": "angry",
+     "talk": true
+    }
+   ],
+   "water": true
+  },
+  {
+   "duration": 4,
+   "characters": [
+    {
+     "x": 360,
+     "scale": 1.3,
+     "mood": "panic"
+    }
+   ],
+   "water": true,
+   "zoom": 1.15
+  },
+  {
+   "duration": 3.5,
+   "characters": [
+    {
+     "x": 200,
+     "color": "#d9924b",
+     "mood": "shock"
+    },
+    {
+     "x": 520,
+     "color": "#5786ae",
+     "mood": "smug"
+    }
+   ],
+   "zoom": 1.07
+  },
+  {
+   "duration": 3,
+   "characters": [
+    {
+     "x": 360,
+     "scale": 1.7,
+     "mood": "shock"
+    }
+   ],
+   "zoom": 1.38,
+   "focus": [
+    360,
+    700
+   ]
+  }
+ ]
+}
