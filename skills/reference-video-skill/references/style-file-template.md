@@ -20,6 +20,12 @@ Unknowns stay `TO CONFIRM` — never invent values silently.
 - Shot count (measured): <per video / median>
 - Median shot length (measured): <s> · Cuts per 10 s: <n>
 
+## Shot List (at least 1 frame per cut)
+| # | Time (start–end) | Angle / framing | What happens | Frame file |
+|---|---|---|---|---|
+| 1 | 00:00–00:03 | wide, locked | <action> | frames/shot01.jpg |
+<one row per cut; every cut needs a row>
+
 ## 1. How it is made
 <one sentence a stranger could draw from; grade>
 
@@ -40,16 +46,18 @@ light direction; contrast source; vignette/border>
 
 ## 6. Shapes and characters
 <seen principles only: proportions, faces, detail level, background simplification>
+<design rules are locked in CHARACTERS.md>
 
 ## 7. Movement
 <measured fps feel; seen: pose-hold vs smooth, what animates, transitions>
+<full rules in ANIMATION.md>
 
 ## 8. Captions & on-screen text
 <subtitle presence/absence; title cards: position/font/colours; logos EXCLUDED>
 
 ## 9. Story shape and sound
 <3-beat or reference pattern without copied words; speech rate;
-ambient/SFX character; exact tracks never copied>
+ambient/SFX character; exact tracks never copied; details in AUDIO.md>
 
 ## 10. Cannot match (honest renderer limits)
 <what the produced render.py/simple kit cannot reproduce + mitigation>
@@ -59,6 +67,10 @@ ambient/SFX character; exact tracks never copied>
 - <real-person caricatures, meme faces>
 - <exact gag premises, dialogue, music, laugh tracks>
 ```
+
+Companion files in the produced skill (templates live in the builder skill):
+CHARACTERS.md, ENVIRONMENT.md, ANIMATION.md, AUDIO.md, CHECKLIST.md,
+characters/*.svg sheets, environments/* plates, example.json, render.py.
 
 Notes:
 - Ratios/hexes come from measurement tools or careful sampling; eyeball-only
