@@ -3,6 +3,9 @@
 Format follows Keep a Changelog loosely; versions are ecosystem semver
 (see `docs/VERSIONING.md`).
 
+## [0.4.2] — 2026-12-30
+- `reference-video-skill` v2: per-cut frames + shot list, sample-approval gate, CHARACTERS/ENVIRONMENT/ANIMATION/AUDIO/CHECKLIST file formats, quality gates with side-by-side scoring (≥8), renderer v2 (field validation in plain language, walk/blink/hair/clothes, auto-checks for title fit, face overlap, Bangla shaping, duration). All-in-one Bangla PDF refreshed (start page, gates, schema).
+
 ## [0.4.1] — 2026-12-30
 - One-zip Claude entrypoint: `00-CLAUDE-START.md` (video → folder skill → script → video contract), `bangla-cartoon-short` exemplar folder under `examples/`, and the all-in-one Bangla PDF inside the zip (`docs/`). Give Claude this one zip + a video.
 

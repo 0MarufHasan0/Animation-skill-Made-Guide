@@ -29,9 +29,21 @@
 <body>
 
 <h1>অ্যানিমেশন মাস্টার গাইড</h1>
-<p class="sub">এক zip থেকে ভিডিও → ফাইনাল স্কিল → অ্যানিমে &nbsp;|&nbsp; AI Animation Skill Ecosystem v0.3.0 (বাংলা গাইড)</p>
+<p class="sub">এক zip থেকে ভিডিও → ফাইনাল স্কিল → অ্যানিমে &nbsp;|&nbsp; AI Animation Skill Ecosystem v0.4.2 (বাংলা গাইড)</p>
 
-<div class="note"><strong>মূল কথা:</strong> আপনার লাগবে একটাই ফাইল — <code>animation-skills-v0.3.0.zip</code>। এই zip-টা Gemini / Claude / Antigravity / যেকোনো agent বা AI-কে দিলেই চলবে। তারপর video দিলে সে style decode করে আপনার <strong>final skill</strong> বানাবে; এরপর story দিলে ঐ skill ব্যবহার করে animation-এর shot list ও prompts (বা সরাসরি render) পাবেন।</div>
+<div class="note"><strong>মূল কথা:</strong> আপনার লাগবে একটাই ফাইল — <code>animation-skills-v0.4.2.zip</code>। এই zip-টা Gemini / Claude / Antigravity / যেকোনো agent বা AI-কে দিলেই চলবে। তারপর video দিলে সে style decode করে আপনার <strong>final skill</strong> বানাবে; এরপর story দিলে ঐ skill ব্যবহার করে animation-এর shot list ও prompts (বা সরাসরি render) পাবেন।</div>
+
+<h2>শুরু করুন — এক পেজে পুরো কাজ</h2>
+<table>
+<tr><th>ধাপ</th><th>কী করবেন</th></tr>
+<tr><td>১. Upload</td><td>এই PDF + আপনার video (বা প্রতি cut থেকে ১টা frame, মোট ৬–১০টা) Gemini বা Claude chat-এ upload করুন।</td></tr>
+<tr><td>২. Paste</td><td>পরিশিষ্টের <strong>ACTIVATION PROMPT</strong> copy-paste করুন।</td></tr>
+<tr><td>৩. Report</td><td>AI graded report দেবে (access log + OBSERVED/INFERRED/UNKNOWN)। Copy করে রাখুন।</td></tr>
+<tr><td>৪. Skill file</td><td>একই chat-এ বলুন folder skill বানাতে → STYLE.md + SKILL.md + CHARACTERS/ENVIRONMENT/ANIMATION/AUDIO/CHECKLIST + example.json + render.py পাবেন।</td></tr>
+<tr><td>৫. Sample দেখুন</td><td>আগে ১টা character + ১টা background-এর ছবি দেখুন। OK না বললে full video নয়।</td></tr>
+<tr><td>৬. Video</td><td>Story দিন → shots.json + prompts পাবেন → test render চালান বা prompts video tool-এ ব্যবহার করুন।</td></tr>
+</table>
+<p class="small">Agent/code থাকলে সে নিজেই প্রতি cut থেকে frame নেবে; chat-only হলে frame/screenshot নিজে দিন (অধ্যায় ৩-এর নিয়ম)।</p>
 
 <h2>১. এই zip-এ যা যা আছে</h2>
 <ul>
@@ -47,7 +59,7 @@
 
 <h3>ক) Agent পথ (Antigravity / Claude Code / Gemini CLI / OpenCode)</h3>
 <ol>
-  <li><code>animation-skills-v0.3.0.zip</code> unzip করুন।</li>
+  <li><code>animation-skills-v0.4.2.zip</code> unzip করুন।</li>
   <li><code>AGENT-PROMPT.md</code> পুরোটা copy করে agent-কে paste করুন। Agent নিজে zip read করে, skill load করে, count verify করবে (46)।</li>
   <li>এরপর নিজের <strong>video resource</strong> (file/link) + <strong>topic</strong> দিন।</li>
   <li>Agent decode → style measurement → Gate 1-এ script+storyboard দেখাবে → আপনি approve করুন → 10 সেকেন্ড demo + side-by-side compare → Gate 2 → voice বেছে নিন → final video।</li>
@@ -67,7 +79,7 @@
 <h2>৩. ধাপে ধাপে পুরো workflow</h2>
 <ol>
   <li><strong>Video দিন</strong> (file বা link) + নতুন topic। Link থেকে guess করা যাবে না — file না পেলে skill আগেই থামবে।</li>
-  <li><strong>Decode:</strong> scripts frames/motion/cut বের করে <code>DECODE.md</code>-এ shot length, colour hex, caption style মাপে। প্রতিটি line <strong>measured</strong> (মাপা) বা <strong>seen</strong> (দেখা) চিহ্নিত হয়।</li>
+  <li><strong>Decode:</strong> scripts <strong>প্রতি cut থেকে অন্তত ১টা frame</strong> বের করে shot list (সময়, angle, কী ঘটছে) বানায়; chat-only হলে আপনি সময়কোড দেখিয়ে frame/screenshot দেন <code>DECODE.md</code>-এ shot length, colour hex, caption style মাপে। প্রতিটি line <strong>measured</strong> (মাপা) বা <strong>seen</strong> (দেখা) চিহ্নিত হয়।</li>
   <li><strong>STYLE.md:</strong> style-এর ১০টি heading (তৈরির পদ্ধতি, pacing, camera, colour, line/texture, shapes, movement, captions, story shape/sound, cannot-match)। Route সিদ্ধান্ত: built-in look নাকি measurements থেকে নতুন style।</li>
   <li><strong>Gate 1:</strong> ৫ লাইনে style summary + যা match করা যাবে না + script + storyboard — আপনার অনুমোদন ছাড়া এগোবে না।</li>
   <li><strong>10s demo:</strong> kit দিয়ে প্রথম ১০ সেকেন্ড render → reference-এর সাথে side-by-side compare → সর্বোচ্চ ৩ round fix।</li>
@@ -78,6 +90,18 @@
 
 <h3>Clone skill-এর 17 built-in look (নাম ধরে বললেও চলবে, ভিডিও না দিলেও)</h3>
 <p>Rick style, In this town, 3D explainer, blueprint, pixel art, papercut, chalkboard, comic book, stained glass, claymation, hologram, paper pop-up, art deco, one line, silent film, flat vector, watercolour। Reference যদি এগুলোর কোনোটাই না হয়, measurements থেকে নতুন style বানানো হয় — কাছাকাছি look দিয়ে চালিয়ে দেওয়া হয় না।</p>
+
+<h3>মান যাচাই — প্রতিটি ধাপে pass/fail (quality gate)</h3>
+<table>
+<tr><th>ধাপ</th><th>Pass হওয়ার শর্ত</th><th>Fail হলে</th></tr>
+<tr><td>Frames</td><td>প্রতি cut-এ অন্তত ১টা frame; shot list-এ সময়, angle, কী ঘটছে আছে</td><td>আগের ধাপে ফিরে frame নিন — guess নয়</td></tr>
+<tr><td>STYLE.md</td><td>access log আছে; প্রতিটি line measured/seen/inferred চিহ্নিত</td><td>আবার মাপুন; না জানলে UNKNOWN</td></tr>
+<tr><td>Sample</td><td>১টা character + ১টা background-এর ছবি দেখানো হয়েছে</td><td>আপনার OK না পেলে full video নয়</td></tr>
+<tr><td>Score</td><td>reference ও output পাশাপাশি; character, environment, colour, camera, movement — প্রতিটিতে ১০-এ ৮ বা বেশি</td><td>কম নম্বরের কারণ লিখে ঠিক করুন</td></tr>
+<tr><td>Auto-check</td><td>caption/শিরোনাম frame-এর ভেতরে, মুখ ঢাকা নয়, বাংলা shaping ঠিক, মোট দৈর্ঘ্য STYLE-এর সাথে মিলে</td><td>render.py-এর সতর্কতা অনুযায়ী ঠিক করুন</td></tr>
+<tr><td>Render test</td><td>render.py চলে, preview frame দেখা গেছে</td><td>সহজ ভাষার error বার্তা অনুযায়ী field/font ঠিক করুন</td></tr>
+</table>
+<p>স্কোর সততা: কম নম্বরের প্রতিটি কারণ লিখতে হবে — নিজের output-কে বেশি নম্বর দেওয়া যাবে না। কোনো ধাপে fail হলে পরের ধাপে যাবেন না। Character design-এ simple circle/oval নয় — মাথা, চুল, চোখ, ভ্রু, মুখ, শরীর, হাত, পা, কাপড় আলাদা part (SVG sheet: সামনে/পাশ/পেছন) এবং CHARACTERS.md-তে অনুপাত ও hex fixed করে লিখুন।</p>
 
 <h2 class="pagebreak">৪. Prompt গুলো (copy-paste ready)</h2>
 
@@ -161,7 +185,7 @@ Do not introduce characters, colours or rules that are not in the skill.</pre>
 <h2>৭. File কোথায় আছে</h2>
 <table>
   <tr><th>জিনিস</th><th>জায়গা</th></tr>
-  <tr><td>Master zip (v0.3.0) — এটাই ব্যবহার করুন</td><td><code>public-distribution\dist\animation-skills-v0.3.0.zip</code></td></tr>
+  <tr><td>Master zip (v0.4.2) — এটাই ব্যবহার করুন</td><td><code>public-distribution\dist\animation-skills-v0.4.2.zip</code></td></tr>
   <tr><td>Prompt pack (আলাদা ছোট zip, master-এর ভেতরেও আছে)</td><td><code>public-distribution\dist\ai-skill-prompt-pack-v0.1.0.zip</code></td></tr>
   <tr><td>45+1 skills source</td><td><code>skills\&lt;id&gt;\SKILL.md</code></td></tr>
   <tr><td>Clone kit (scripts + starter)</td><td><code>skills\video-style-clone\</code> (zip-এর ভেতরেও)</td></tr>
@@ -169,7 +193,7 @@ Do not introduce characters, colours or rules that are not in the skill.</pre>
   <tr><td>Website (local)</td><td><code>http://localhost:3000/reference-style</code></td></tr>
 </table>
 
-<p class="small">সংস্করণ: AI Animation Skill Ecosystem v0.3.0 · 46 skills · নিজের skills/docs MIT license-এ; তৃতীয় পক্ষের kit অংশসমূহ সংশ্লিষ্ট license অনুযায়ী ব্যবহৃত।</p>
+<p class="small">সংস্করণ: AI Animation Skill Ecosystem v0.4.2 · 46 skills · নিজের skills/docs MIT license-এ; তৃতীয় পক্ষের kit অংশসমূহ সংশ্লিষ্ট license অনুযায়ী ব্যবহৃত।</p>
 
 </body>
 </html>

@@ -45,7 +45,7 @@ Accuracy protocol in the document is non-negotiable. Begin by confirming:
    Never claim to have seen a video you could not access; in that case ask for
    the file or frames and proceed only with what is provided (grade accordingly).
 2. **Measure** (video path): work through the 10 MEASUREMENT DIMENSIONS below
-   from the video/frames. Use P1 to structure the report with grades.
+   from the video/frames — at least 1 frame per cut plus a shot list (time, angle, action); agent/code: extract yourself, chat-only: use the user's frames with visible timecode. Use P1 to structure the report with grades.
 3. **Final skill** (P2): convert the report into one self-contained SKILL.md
    using the TEMPLATE below. Principles only; original characters/settings;
    unknowns labelled TO CONFIRM. Show it to the user and stop (gate).
@@ -125,6 +125,22 @@ look for a different reference style.
   for an MP4 here, deliver prompts + shot list and say so.
 
 ---
+
+### PRODUCED FOLDER FILE FORMATS (build these in Step 3)
+
+- **references/CHARACTERS.md** — per character, fixed after lock: id `<style-id>-<slug>`, proportion (head:body ratio, height scale), face (shape, eyes, brows, mouth), hair (style + hex), skin hex, clothes (top/bottom/accessory hexes), default expression, voice intent. Design sheets: `characters/<id>-front.svg`, `-side.svg`, `-back.svg` with separate part groups (head, hair, eyes, brows, mouth, body, arms, hands, legs, feet, clothes) — never one blob shape.
+- **references/ENVIRONMENT.md** — per place, reusable forever: id, layout (horizon %, ground band, prop positions), layers (sky/far/mid/ground/foreground), light direction + states, palette hexes, weather/time, background plate file (`environments/<id>.svg` or PNG) plus procedural values for render.py.
+- **references/ANIMATION.md** — blink rule (every ~2.5–5 s, 3–4 frames dip), mouth/talk timing, walk (step rate, foot plants, no slide), arm/hand gestures, camera moves allowed (zoom range, pan speeds), parallax layer speeds, easing per move type, seconds-per-shot budget.
+- **references/AUDIO.md** — script table (time, speaker, Bangla line, emotion/speed), voice per character, SFX cues with offsets, BGM mood + ducking, caption timing source (measured word-times vs estimated — label honestly). If you cannot listen to audio, write UNKNOWN — never invent heard content.
+- **references/CHECKLIST.md** — score reference vs output **side by side**: character, environment, colour, camera, movement each /10 with evidence frames cited; any category <8 needs a written reason + fix before proceeding. Auto-checks: captions/title inside frame, faces not covered, Bangla shaping verified on a rendered frame, total duration matches ffprobe.
+
+### QUALITY GATES (stop on fail — do not advance)
+
+1. **Frames gate**: ≥1 frame per cut + shot list present. Fail → re-extract, never guess.
+2. **Evidence gate**: access log complete; every line graded. Fail → re-measure.
+3. **Sample gate**: show 1 character + 1 background; wait for the user's OK. No full video before OK.
+4. **Score gate**: all categories ≥8 or written fix applied. Score honestly with side-by-side frames; list reasons for every low score.
+5. **Render gate**: render.py runs; auto-checks pass (captions in frame, faces uncovered, Bangla shaping OK, duration matches). Field errors reported in plain language.
 
 ## P1 — VIDEO RESEARCH PROMPT
 
