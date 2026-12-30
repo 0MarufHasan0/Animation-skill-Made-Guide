@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Claude Chat — Video থেকে Skill File বানানোর সম্পূর্ণ গাইড (বাংলা)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 17mm 16mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Hind Siliguri", "Noto Sans Bengali", "Nirmala UI", sans-serif; color: #1c2333; font-size: 14.5px; line-height: 1.75; margin: 0; }
+  h1 { font-size: 26px; line-height: 1.3; margin: 0 0 6px; color: #14213d; }
+  .sub { color: #5a6478; font-size: 15px; margin: 0 0 22px; }
+  h2 { font-size: 20px; margin: 30px 0 8px; padding-bottom: 5px; border-bottom: 2px solid #e8a33d; color: #14213d; break-after: avoid; }
+  h3 { font-size: 16.5px; margin: 20px 0 4px; color: #24365e; break-after: avoid; }
+  p, li { margin: 4px 0; }
+  ul, ol { margin: 6px 0 10px; padding-left: 24px; }
+  code, pre { font-family: Consolas, "Courier New", monospace; }
+  code { background: #f1efe9; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  pre { background: #f6f4ee; border: 1px solid #ddd5c2; border-radius: 8px; padding: 12px 14px; font-size: 12px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; direction: ltr; text-align: left; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 16px; font-size: 13.5px; }
+  th, td { border: 1px solid #cfd3dd; padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: #14213d; color: #fff; }
+  .note { background: #fdf6e7; border: 1px solid #e8a33d; border-radius: 8px; padding: 12px 16px; margin: 14px 0; }
+  .small { color: #5a6478; font-size: 13px; }
+  .pagebreak { break-before: page; }
+</style>
+</head>
+<body>
+
+<h1>Claude Chat দিয়ে Video → Skill File</h1>
+<p class="sub">Frames/Screenshot থেকে research report → folder skill (SKILL.md + references + render.py) → zip → test render — সম্পূর্ণ ধাপে ধাপে গাইড</p>
+
+<div class="note"><strong>মূল কথা:</strong> Claude.ai chat সরাসরি video file নেয় না এবং script চালিয়ে render করতে পারে না। তাই সঠিক পদ্ধতি হলো: video-র <strong>frames</strong> দিয়ে Claude-কে research করানো, Claude file-এর text দেবে, আপনি সেগুলো folder-এ সাজিয়ে zip করবেন, render হবে আপনার computer-এ (বা prompt দিয়ে video tool-এ)।</div>
+
+<h2>১. Video থেকে frames/screenshot কীভাবে নেবেন</h2>
+
+<h3>পদ্ধতি ক — Script দিয়ে (সবচেয়ে সহজ, recommended)</h3>
+<p>এই help folder-এর <code>extract-frames.ps1</code> script-টা ব্যবহার করুন:</p>
+<pre>.\extract-frames.ps1 -Video "C:\path\apnar-video.mp4"</pre>
+<ul>
+  <li><code>frames\</code> folder-এ <code>frame-01.jpg, frame-02.jpg...</code> তৈরি হবে (প্রতি সেকেন্ডে ১টা, 540px wide)।</li>
+  <li>Script-এ ffmpeg না পেলে error দেবে — এই machine-এ <code>D:\tools\ffmpeg\bin\ffmpeg.exe</code> থাকলে সেটাই ব্যবহার করবে।</li>
+</ul>
+
+<h3>পদ্ধতি খ — হাতে screenshot (ভিডিও player দিয়ে)</h3>
+<ul>
+  <li>Video চালিয়ে <kbd>Windows + Shift + S</kbd> (Snipping Tool) দিয়ে ছবি তুলুন।</li>
+  <li>Player-এর <strong>timeline/timecode দেখিয়ে</strong> screenshot নিলে Claude সময় মাপতে পারবে (যেমন 0:03, 0:07...)।</li>
+  <li>নাম দিন ক্রমে: <code>frame-01.jpg, frame-02.jpg...</code></li>
+</ul>
+
+<h3>কোন frames গুলো Claude-কে দেবেন (মোট ৬–১০টা)</h3>
+<table>
+  <tr><th>Frame</th><th>কী দেখাবে</th></tr>
+  <tr><td>সবার প্রথম frame</td><td>সামগ্রিক composition, title থাকলে সেটা</td></tr>
+  <tr><td>প্রতি cut-এর পরের frame</td><td>shot বদল কোথায় হয় (timing অনুমানে সাহায্য)</td></tr>
+  <tr><td>Close-up ১–২টা</td><td>character-এর মুখ, চোখ, line/texture detail</td></tr>
+  <tr><td>Motion frame</td><td>নড়াচড়ার মাঝের মুহূর্ত (pose-hold না smooth বুঝতে)</td></tr>
+  <tr><td>Caption আছে এমন frame</td><td>subtitle-এর position/font/color</td></tr>
+  <tr><td>শেষের frame</td><td>ending fade/punchline composition</td></tr>
+</table>
+
+<h2>২. Claude chat-এ research report বানানো</h2>
+<ol>
+  <li><code>claude.ai/new</code> খুলে নতুন chat নিন।</li>
+  <li>Upload করুন: এই PDF (<code>CLAUDE-VIDEO-TO-SKILL-BN.pdf</code>) + frames গুলো।</li>
+  <li>এই instruction paste করুন:</li>
+</ol>
+<pre>Ei PDF follow koro. Ami video-r frames dicchi (video file chat e upload hoy na). Frames theke video style research kore P1 report dao:
+- Access log diye shuru koro: kon frames dekhle, timestamp (thakle) shoho; ja jana jay na (audio, exact cut timing) ta UNKNOWN likho.
+- 9 sections: animation style, characters, environments, camera, movement, scene structure, lighting &amp; colour, pacing/storytelling, audio observations.
+- Prottek claim grade koro: OBSERVED (frame number/timestamp shoho) / INFERRED (cue shoho) / UNKNOWN.
+- Concrete value (hex, onupat, second) shudhu dekhle; na dekhle UNKNOWN.</pre>
+<p>Claude-এর report copy করে রেখে দিন — এটাই পরের ধাপের কাঁচামাল। Audio আর exact timing frames থেকে জানা যায় না, UNKNOWN থাকাটাই সঠিক।</p>
+
+<h2>৩. Report থেকে skill file গুলো বানানো</h2>
+<p>একই chat-এ লিখুন:</p>
+<pre>Ei report diye folder skill banao:
+1) references/STYLE.md — access log + measured/seen/inferred, 10 sections, Excluded list shoho.
+2) SKILL.md (lean) — frontmatter name: &lt;style-id&gt;, Workflow, Style rules (STYLE theke locked), Audio, Never copy, Limits.
+3) references/example.json — 6-7 shots, schema onujayi (duration, characters: x/color/scale/mood/talk, water/zoom/focus jodi thake).
+4) scripts/render.py — STYLE onujayi colors/ink set kore full code.
+Prottek file alada code block e dao, upore exact file path likhe.</pre>
+
+<h3>প্রতিটা file কোথায় রাখবেন</h3>
+<pre>&lt;apnar-style-id&gt;/
+  SKILL.md
+  references/STYLE.md
+  references/example.json
+  scripts/render.py</pre>
+<p>Claude-এর code block থেকে copy করে Notepad/VS Code-এ save করুন, নামগুলো হুবহু একই রাখুন।</p>
+
+<h2>৪. Folder zip করা</h2>
+<ol>
+  <li><code>&lt;apnar-style-id&gt;</code> folder-এর ওপর right-click করুন।</li>
+  <li>Windows 11-এ: <strong>Compress to ZIP file</strong> → নাম দিন <code>&lt;apnar-style-id&gt;.zip</code>।</li>
+  <li>এটাই আপনার skill zip — যেকোনো agent/AI-কে দিলে এটা একটা সম্পূর্ণ skill হিসেবে চলবে।</li>
+</ol>
+
+<h2>৫. Test render (আপনার computer-এ)</h2>
+<p>প্রয়োজন: <code>python3</code> + <code>Pillow</code> (<code>pip install Pillow</code>) + <code>ffmpeg</code>। Folder-এর ভেতরে command চালান:</p>
+<pre>python scripts/render.py references/example.json preview.mp4 --font "C:\Windows\Fonts\Nirmala.ttc"</pre>
+<ul>
+  <li>Preview video খুলে দেখুন: বাংলা title ঠিকভাবে এসেছে কিনা (shaping), character framed আছে কিনা, মুখ চেনা যায় কিনা।</li>
+  <li>ভুল হলে Claude chat-এ সমস্যাটা বলুন — সে STYLE.md/render.py সংশোধন করে দেবে; আবার চালান।</li>
+  <li>Voice যোগ করতে: <code>example.json</code>-এ উপরে <code>"audio": "voice.mp3"</code> দিলে renderer voice মিশিয়ে দেবে।</li>
+</ul>
+
+<h2>৬. Story দিয়ে নতুন video</h2>
+<ol>
+  <li>Claude chat-এ SKILL.md + STYLE.md upload করে story দিন: <em>"Ei story diye shots.json banao ar proti shot-er prompt dao"</em> — নতুন <code>shots.json</code> পাবেন।</li>
+  <li>Local render: আগের command-এ <code>example.json</code>-এর বদলে আপনার নতুন shots file-টা দিন।</li>
+  <li>বা prompts গুলো Veo/Kling জাতীয় video tool-এ bosiye clip বানান (character consistency-র জন্য প্রতিটা prompt-এ একই character বর্ণনা রাখুন)।</li>
+</ol>
+
+<h2>৭. সীমাবদ্ধতা (সত্যি কথা)</h2>
+<ul>
+  <li>Claude chat zip খুলতে বা script চালাতে পারে না — file text দেয়, folder/zip/render আপনার computer-এ।</li>
+  <li>Frames থেকে timing/audio মাপা যায় না — ওগুলো report-এ UNKNOWN থাকবে; সঠিক timing চাইলে video file দিয়ে agent (Antigravity/Claude Code) decode করতে হবে।</li>
+  <li>Renderer simple shape আঁকে — হাতের caricature detail match হবে না; skill-এর Limits অংশে এটা বলা থাকবে।</li>
+  <li>Reference-এর gag/dialogue/music/logo কখনো copy নয় — principles only, নতুন character/golpo original।</li>
+</ul>
+
+<p class="small">সাথে আছে: <code>extract-frames.ps1</code> (frame extractor) · মূল pack: <code>animation-skills-v0.4.1.zip</code> · Bard/Claude agent path-এর জন্য master zip-এর <code>00-CLAUDE-START.md</code> দেখুন।</p>
+
+</body>
+</html>
