@@ -3,6 +3,9 @@
 Format follows Keep a Changelog loosely; versions are ecosystem semver
 (see `docs/VERSIONING.md`).
 
+## [0.6.0] — 2026-12-30
+- Two new specialist skills: `claude-3d-animated-shorts` (rigged 3D characters in three.js with bundled engine/tools; rig/fonts via fetch-assets, ElevenLabs optional only) and `beta-version-toon-studio` (Blender 5.2 toon pipeline kit code + setup summary; binary art assets from upstream clone). Both MIT-based with attribution; includes quality gates and sample approval.
+
 ## [0.5.0] — 2026-12-30
 - New specialist skill `claude-animated-shorts`: ready-made Claude skill for 55–70 s vertical cartoon story shorts (three.js in Remotion) with bundled bridge/audio/QA templates and measured STYLE_BIBLE/reports (based on MIT `mromidev/claude-animated-shorts`; study frames excluded, see skill references/frames-INDEX.md). Includes sample-approval and score quality gates.
 
