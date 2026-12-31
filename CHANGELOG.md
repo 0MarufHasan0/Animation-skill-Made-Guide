@@ -3,6 +3,9 @@
 Format follows Keep a Changelog loosely; versions are ecosystem semver
 (see `docs/VERSIONING.md`).
 
+## [0.5.0] — 2026-12-30
+- New specialist skill `claude-animated-shorts`: ready-made Claude skill for 55–70 s vertical cartoon story shorts (three.js in Remotion) with bundled bridge/audio/QA templates and measured STYLE_BIBLE/reports (based on MIT `mromidev/claude-animated-shorts`; study frames excluded, see skill references/frames-INDEX.md). Includes sample-approval and score quality gates.
+
 ## [0.4.2] — 2026-12-30
 - `reference-video-skill` v2: per-cut frames + shot list, sample-approval gate, CHARACTERS/ENVIRONMENT/ANIMATION/AUDIO/CHECKLIST file formats, quality gates with side-by-side scoring (≥8), renderer v2 (field validation in plain language, walk/blink/hair/clothes, auto-checks for title fit, face overlap, Bangla shaping, duration). All-in-one Bangla PDF refreshed (start page, gates, schema).
 
