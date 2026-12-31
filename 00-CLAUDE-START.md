@@ -10,6 +10,19 @@ later (3) a **script** (story/dialogue/shots idea).
    `bangla-cartoon-short` shape (exemplar: `examples/bangla-cartoon-short/`).
 2. When the user then gives a script, use that skill to **render the video**.
 
+## DEFAULT ROUTE — FIXED (best result for this user)
+
+Unless the user explicitly asks for pure 3D rigged characters or Blender, **always use this fixed route first**:
+
+**2D characters in a 3D world — the `claude-animated-shorts` pipeline (three.js inside Remotion).**
+
+- Character: flat bean-head 2D cards (`toon`/`cast` templates), plum ink, expressions/blink/walk from templates.
+- World: 3D painted town/sets (`build`/`world`/`lights` templates), ink pass, lens blur, gliding smootherstep cameras.
+- Output: 1080×1920 composition, final 1440×2560 (`--scale 1.3333`), voice timed to words, synthesized score/SFX mix (music +3 dB, SFX −6 dB, voice unchanged, −14 LUFS).
+- Disk safety: set `TEMP`/`TMP` to a big-drive folder (e.g. `D:/remotion-tmp`) before rendering.
+
+All other routes (`video-style-clone` HyperFrames kit, `claude-3d-animated-shorts` rigged 3D, `beta-version-toon-studio` Blender) are optional alternatives — use them only when the user names them.
+
 ## Step A — Video → folder skill (do this first)
 
 1. Follow `skills/reference-video-skill/SKILL.md` exactly.

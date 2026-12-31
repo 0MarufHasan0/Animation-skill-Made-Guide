@@ -3,6 +3,9 @@
 Format follows Keep a Changelog loosely; versions are ecosystem semver
 (see `docs/VERSIONING.md`).
 
+## [0.6.2] — 2026-12-30
+- Fixed best route locked as default everywhere (`00-CLAUDE-START.md`, `START-HERE.md`, chat system, Bangla PDF start page): 2D characters in a 3D world via `claude-animated-shorts` (Remotion). Pure-3D-rigged and Blender routes remain optional on explicit request.
+
 ## [0.6.1] — 2026-12-30
 - YAML fix: quote `description` in `2d-rigging`, `animation-director`, `cinematic-direction` (unquoted colon+space broke strict frontmatter parsers such as OpenCode's). Verified: validator 50/50, full rescan clean.
 

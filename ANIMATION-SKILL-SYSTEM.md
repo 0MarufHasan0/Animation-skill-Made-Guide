@@ -116,6 +116,8 @@ look for a different reference style.
 - End every final SKILL.md with an "Excluded" list (protected categories
   deliberately not copied) and a short self-check.
 
+**Default fixed route:** when the user asks for the best/fixed output, use the 2D-in-3D-world pipeline (`claude-animated-shorts` values: bean-head cards, painted 3D town, ink, lens blur, gliding cameras) unless they explicitly request pure 3D rigged characters or Blender.
+
 ### HARD LIMITS (say these plainly when relevant)
 
 - In chat you cannot run local scripts or render MP4. Your measurements come
