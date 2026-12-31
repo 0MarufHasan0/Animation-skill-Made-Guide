@@ -1,6 +1,6 @@
 ---
 name: cinematic-direction
-description: Cinematic direction for animated films — film grammar beyond cartoon coverage: lens feel and aspect discipline, staging for scale/awe, motivated long takes, montage, visual motifs recurring across a film, and climax staging. Use for cinematic/3D/live-action-feel animation, epic sequences, or when camera-direction basics are in place and the work needs film-director ambition. Depends on camera-direction and art-direction.
+description: "Cinematic direction for animated films — film grammar beyond cartoon coverage: lens feel and aspect discipline, staging for scale/awe, motivated long takes, montage, visual motifs recurring across a film, and climax staging. Use for cinematic/3D/live-action-feel animation, epic sequences, or when camera-direction basics are in place and the work needs film-director ambition. Depends on camera-direction and art-direction."
 ---
 
 # Cinematic Direction

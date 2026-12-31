@@ -1,6 +1,6 @@
 ---
 name: 2d-rigging
-description: 2D skeletal rigging method — bone hierarchies, forward-kinematics composition, joint constraints, two-bone inverse kinematics for arms/legs, and validation of rigs before animation. Use when building, reviewing, or debugging a 2D character rig in any tool (reference implementation verified: FK + IK on a 20-bone canonical rig). Depends on rigging-preparation.
+description: "2D skeletal rigging method — bone hierarchies, forward-kinematics composition, joint constraints, two-bone inverse kinematics for arms/legs, and validation of rigs before animation. Use when building, reviewing, or debugging a 2D character rig in any tool (reference implementation verified: FK + IK on a 20-bone canonical rig). Depends on rigging-preparation."
 ---
 
 # 2D Rigging

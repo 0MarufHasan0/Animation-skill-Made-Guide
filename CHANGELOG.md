@@ -3,6 +3,9 @@
 Format follows Keep a Changelog loosely; versions are ecosystem semver
 (see `docs/VERSIONING.md`).
 
+## [0.6.1] — 2026-12-30
+- YAML fix: quote `description` in `2d-rigging`, `animation-director`, `cinematic-direction` (unquoted colon+space broke strict frontmatter parsers such as OpenCode's). Verified: validator 50/50, full rescan clean.
+
 ## [0.6.0] — 2026-12-30
 - Two new specialist skills: `claude-3d-animated-shorts` (rigged 3D characters in three.js with bundled engine/tools; rig/fonts via fetch-assets, ElevenLabs optional only) and `beta-version-toon-studio` (Blender 5.2 toon pipeline kit code + setup summary; binary art assets from upstream clone). Both MIT-based with attribution; includes quality gates and sample approval.
 

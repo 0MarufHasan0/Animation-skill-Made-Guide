@@ -1,6 +1,6 @@
 ---
 name: animation-director
-description: Animation director — creative leadership for a production: setting vision/tone, making and recording creative decisions, balancing specialists when advice conflicts, approving stage gates, and owning final quality of acting, timing and clarity. Use at production start to set direction, at every gate for approval, and whenever specialists disagree. Depends on animation-core and production-workflow (director decides, workflow administers).
+description: "Animation director — creative leadership for a production: setting vision/tone, making and recording creative decisions, balancing specialists when advice conflicts, approving stage gates, and owning final quality of acting, timing and clarity. Use at production start to set direction, at every gate for approval, and whenever specialists disagree. Depends on animation-core and production-workflow (director decides, workflow administers)."
 ---
 
 # Animation Director
