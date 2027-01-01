@@ -110,6 +110,30 @@ Preview দেখিয়ে স্পষ্ট approval নেবে। **Samp
 ১টা background plate আগে দেখাও; অনুমোদন না পাওয়া পর্যন্ত family বা
 full video বানাবে না।
 
+## Strong Likeness Mode (নিজের ছবি / reference character থেকে)
+
+User নিজের ছবি বা কোনো reference character দিলে likeness ধরে রেখে
+stylized cartoon version বানানোর জন্য এই mode ব্যবহার করো:
+
+1. **Traits বের করো** (ছবি/frame দেখে, guess নয়): face shape, hairline ও
+   hair style/color, eye shape/size/color, brows, nose, mouth default,
+   ears, skin tone (আনুমানিক hex), glasses/freckles/scar-এর মতো signature
+   mark, head:body proportion ও build। না দেখা গেলে `UNKNOWN` লেখো।
+2. **Spec lock করো:** traits গুলো character spec-এ fixed লেখো (hex সহ) —
+   পরে বদলালে নতুন version হিসেবে log করো।
+3. **Sheet render করো:** `scripts/make_character.py <spec.json> <outdir>`
+   চালিয়ে front/side/back + expressions sheet বানাও; sheet নিজে দেখো।
+4. **Likeness score সৎভাবে বলো:** face/hair/eyes/accessory/silhouette —
+   কতগুলো trait মিলেছে গুনে % হিসেবে জানাও। Cartoon simplification-এ
+   100% photo likeness হয় না (মাথা/চোখ বড় হয়, detail কমে) — "90% same"
+   দাবি করবে না, score দিয়ে বাস্তবতা বলো।
+5. **Sample gate:** sheet user-কে দেখাও; OK না পাওয়া পর্যন্ত family বা
+   full production-এ যাবে না। পছন্দ না হলে traits adjust করে আবার বানাও।
+
+অন্য ব্যক্তির ছবি/celebrity-র likeness copy করবে না — permission ছাড়া
+অন্যের চেহারা ধরে রাখা যাবে না; তখন inspired original design-এ বদলে দাও
+(silhouette/accessory বদলে)। নিজের ছবি হলে likeness ধরে রাখা বৈধ।
+
 ## ধাপ ৫: একই Style DNA-তে Character Family (clone নয়)
 
 অনুমোদিত Master Character-কে locked Style DNA হিসেবে ব্যবহার করো। অন্তত:
