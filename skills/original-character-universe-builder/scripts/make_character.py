@@ -317,7 +317,7 @@ def main():
     grid.save(expr_path)
 
     # Combined sheet: front / side / back on top, expressions below.
-    sheet = Image.new("RGB", (1720, 1960), BG)
+    sheet = Image.new("RGB", (1720, 2010), BG)
     for im, x in ((views["front"], 20), (views["side"], 580), (views["back"], 1140)):
         sheet.paste(im.resize((540, 742)), (x, 10))
     sheet.paste(grid.resize((1680, 1190)), (20, 762))
