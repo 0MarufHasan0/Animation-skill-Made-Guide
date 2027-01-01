@@ -1,0 +1,14 @@
+{
+  "library_name": "My Original Character Library",
+  "style_id": "master_style_01",
+  "version": "1.0.0",
+  "characters": [
+    {
+      "character_id": "master_style_01-<slug>",
+      "display_name_bn": "<বাংলা নাম>",
+      "age_group": "adult",
+      "role": "lead",
+      "spec": "characters/<character_id>/spec.json"
+    }
+  ]
+}

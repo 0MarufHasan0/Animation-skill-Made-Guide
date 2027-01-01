@@ -1,0 +1,45 @@
+{
+  "character_id": "master_style_01-<slug>",
+  "display_name_bn": "<বাংলা নাম>",
+  "age_group": "child_5 | child_8_12 | teen | adult | middle_aged | elder",
+  "role": "lead | supporting | background",
+  "style_id": "master_style_01",
+  "proportion": {
+    "head_units": 6.5,
+    "height_scale_vs_master": 1.0,
+    "build": "slim | average | broad | rounded"
+  },
+  "face": {
+    "shape": "round | oval | square | elongated | custom",
+    "eyes": "large-round | oval | narrow | sleepy | angular | dot",
+    "eye_size": "small | medium | large | very_large",
+    "eye_color": "#000000",
+    "brows": "thin | thick | straight | arched | expressive | none",
+    "nose": "dot | small-round | medium | thick | long | wide | angular",
+    "mouth_default": "small | medium | wide | line | expressive",
+    "ears": "small | medium | large | simple",
+    "distinguishing_mark": "glasses | freckles | hair_tuft | scarf | cap | none | custom"
+  },
+  "hair": { "style": "bald | short | medium | long | curly | wavy | spiky | side_part", "volume": "low | medium | thick", "color": "#2b2118" },
+  "skin": { "hex": "#f1c7a0" },
+  "clothes": {
+    "top": "tshirt | shirt | kurta | dress | sari | salwar_kameez | lungi | trousers | skirt | simple",
+    "top_hex": "#d9924b",
+    "bottom_hex": "#5786ae",
+    "details": "plain | collar | buttons | pockets | folds | patterns",
+    "accessory": ""
+  },
+  "outline": { "color": "#1a1512", "weight": "thin | medium | thick" },
+  "shading": "flat_solid | cel | minimal_shadow",
+  "palette": ["#d9924b", "#5786ae"],
+  "default_expression": "neutral | friendly | serious | cheerful | thoughtful",
+  "voice_intent": "",
+  "source_files": [
+    "characters/<character_id>/front.svg",
+    "characters/<character_id>/threequarter.svg",
+    "characters/<character_id>/side.svg",
+    "characters/<character_id>/back.svg"
+  ],
+  "model_sheet_files": [],
+  "rig_files": []
+}

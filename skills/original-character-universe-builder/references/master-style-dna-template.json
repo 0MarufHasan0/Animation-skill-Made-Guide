@@ -1,0 +1,47 @@
+{
+  "style_id": "master_style_01",
+  "version": "1.0.0",
+  "master_character": {
+    "character_id": "master_style_01-master",
+    "display_name_bn": "<মাস্টার চরিত্রের নাম>",
+    "age_group": "adult",
+    "role": "master"
+  },
+  "style_dna": {
+    "outline": {
+      "color": "#1a1512",
+      "weights": { "head": "thick", "body": "medium", "limbs": "thin" }
+    },
+    "palette": {
+      "ink": "#1a1512",
+      "skin_base": "#f1c7a0",
+      "primary": "#d9924b",
+      "secondary": "#5786ae",
+      "accent": "#c94f6d",
+      "hair": "#2b2118",
+      "background_default": "#aac7fa"
+    },
+    "face_construction": {
+      "head_shape": "round | oval | square | elongated | custom",
+      "head_width_units": 2,
+      "eye_spacing": "<eyes apart, in head-width fractions>",
+      "eye_size": "small | medium | large | very_large",
+      "brow_style": "",
+      "mouth_style": "",
+      "nose_style": ""
+    },
+    "proportion_system": {
+      "adult_head_units": 6.5,
+      "child_head_units": 5.0,
+      "teen_head_units": 5.75,
+      "elder_head_units": 6.5
+    },
+    "shading": "flat_solid | cel | minimal_shadow",
+    "rig": "SVG part groups: head hair eyes brows nose mouth ears body arms hands legs feet clothes"
+  },
+  "approval": {
+    "master_preview": false,
+    "sample_character": false,
+    "character_family": false
+  }
+}

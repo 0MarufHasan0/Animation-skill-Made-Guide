@@ -3,6 +3,9 @@
 Format follows Keep a Changelog loosely; versions are ecosystem semver
 (see `docs/VERSIONING.md`).
 
+## [0.7.0] — 2026-12-30
+- New specialist skill `original-character-universe-builder` v2: reference video → locked Style DNA → part-based SVG character family (never clones) with CHARACTERS/ENVIRONMENT/ANIMATION/AUDIO/CHECKLIST lock files, sample-approval + ≥8 score gates, JSON schemas, and a runnable library validator (`scripts/validate_library.py`, synthetic-tested pass/fail).
+
 ## [0.6.2] — 2026-12-30
 - Fixed best route locked as default everywhere (`00-CLAUDE-START.md`, `START-HERE.md`, chat system, Bangla PDF start page): 2D characters in a 3D world via `claude-animated-shorts` (Remotion). Pure-3D-rigged and Blender routes remain optional on explicit request.
 
