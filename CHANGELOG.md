@@ -3,6 +3,9 @@
 Format follows Keep a Changelog loosely; versions are ecosystem semver
 (see `docs/VERSIONING.md`).
 
+## [0.7.1] — 2026-12-30
+- Renderer framing fix (visual-test verified): zoom crop now keeps heads/feet inside frame with margin instead of cutting legs at the bottom; title font prefers RAQM layout when available and warns honestly when libraqm is missing (Bangla conjuncts can still show dotted placeholders in non-raqm Pillow builds).
+
 ## [0.7.0] — 2026-12-30
 - New specialist skill `original-character-universe-builder` v2: reference video → locked Style DNA → part-based SVG character family (never clones) with CHARACTERS/ENVIRONMENT/ANIMATION/AUDIO/CHECKLIST lock files, sample-approval + ≥8 score gates, JSON schemas, and a runnable library validator (`scripts/validate_library.py`, synthetic-tested pass/fail).
 

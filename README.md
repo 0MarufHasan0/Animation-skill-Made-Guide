@@ -7,11 +7,11 @@ AI দিয়ে animation skill বানানোর সম্পূর্�
 - **সবকিছু এক PDF (বাংলা গাইড):** [ANIMATION-ALL-IN-ONE-BN.pdf](https://github.com/0MarufHasan0/Animation-skill-Made-Guide/raw/refs/heads/main/docs/ANIMATION-ALL-IN-ONE-BN.pdf)
 - **Claude Chat Help PDF (video frames → report → skill file → zip → render):** [CLAUDE-VIDEO-TO-SKILL-BN.pdf](https://github.com/0MarufHasan0/Animation-skill-Made-Guide/raw/refs/heads/main/claude-help/CLAUDE-VIDEO-TO-SKILL-BN.pdf)
 - **Chat AI System PDF (Gemini/Claude-এ upload-এর এক ফাইল):** [ANIMATION-SKILL-SYSTEM.pdf](https://github.com/0MarufHasan0/Animation-skill-Made-Guide/raw/refs/heads/main/docs/ANIMATION-SKILL-SYSTEM.pdf)
-- **Master Skill Zip (46 skills — Gemini/Claude/Agent-কে দেওয়ার জন্য):** [animation-skills-v0.7.0.zip](https://github.com/0MarufHasan0/Animation-skill-Made-Guide/raw/refs/heads/main/releases/animation-skills-v0.7.0.zip)
+- **Master Skill Zip (46 skills — Gemini/Claude/Agent-কে দেওয়ার জন্য):** [animation-skills-v0.7.1.zip](https://github.com/0MarufHasan0/Animation-skill-Made-Guide/raw/refs/heads/main/releases/animation-skills-v0.7.1.zip)
 - **Prompt Pack Zip (P1/P2/P3 আলাদা ফাইল):** [ai-skill-prompt-pack-v0.1.0.zip](https://github.com/0MarufHasan0/Animation-skill-Made-Guide/raw/refs/heads/main/releases/ai-skill-prompt-pack-v0.1.0.zip)
 - **Claude Reference-Skill Kit Zip (reference video → folder skill, Claude-এর জন্য):** [claude-reference-skill-kit-v0.1.0.zip](https://github.com/0MarufHasan0/Animation-skill-Made-Guide/raw/refs/heads/main/releases/claude-reference-skill-kit-v0.1.0.zip)
 - **Claude Kit PDF গাইড (বাংলা):** [CLAUDE-REFERENCE-SKILL-KIT-BN.pdf](https://github.com/0MarufHasan0/Animation-skill-Made-Guide/raw/refs/heads/main/docs/CLAUDE-REFERENCE-SKILL-KIT-BN.pdf)
-- **Claude Plugin Zip (Plugins page-এ সরাসরি upload — 50 skills):** [animation-skill-ecosystem-plugin-v0.7.0.zip](https://github.com/0MarufHasan0/Animation-skill-Made-Guide/raw/refs/heads/main/releases/animation-skill-ecosystem-plugin-v0.7.0.zip)
+- **Claude Plugin Zip (Plugins page-এ সরাসরি upload — 50 skills):** [animation-skill-ecosystem-plugin-v0.7.1.zip](https://github.com/0MarufHasan0/Animation-skill-Made-Guide/raw/refs/heads/main/releases/animation-skill-ecosystem-plugin-v0.7.1.zip)
 - **Claude Animated Shorts Skill Zip (ready-made, Claude Code-এর জন্য):** [claude-animated-shorts-skill.zip](https://github.com/0MarufHasan0/Animation-skill-Made-Guide/raw/refs/heads/main/releases/claude-animated-shorts-skill.zip)
 - **Bangla 2D Skill Builder Kit Zip (video → folder skill, Claude-এর জন্য):** [bangla-2d-skill-builder-kit.zip](https://github.com/0MarufHasan0/Animation-skill-Made-Guide/raw/refs/heads/main/releases/bangla-2d-skill-builder-kit.zip)
 

@@ -226,17 +226,45 @@ def apply_zoom(im, shot):
     cw, ch = int(W / zoom), int(H / zoom)
     x0 = max(0, min(W - cw, int(fx) - cw // 2))
     y0 = max(0, min(H - ch, int(fy) - ch // 2))
+    # Keep every character's head (hair top ~y-330s) and feet (y+360s) inside
+    # the crop when they fit: shift the window instead of cutting them off.
+    chars = shot.get("characters", []) or []
+    if chars:
+        left = min(c.get("x", 360) - 130 * c.get("scale", 1.0) for c in chars) - 16
+        right = max(c.get("x", 360) + 130 * c.get("scale", 1.0) for c in chars) + 16
+        top = min(c.get("y", 900) - 330 * c.get("scale", 1.0) for c in chars) - 28
+        bottom = max(c.get("y", 900) + 360 * c.get("scale", 1.0) for c in chars) + 28
+        if right - left <= cw:
+            if left < x0:
+                x0 = int(left)
+            if right > x0 + cw:
+                x0 = int(right - cw)
+        if bottom - top <= ch:
+            if top < y0:
+                y0 = int(top)
+            if bottom > y0 + ch:
+                y0 = int(bottom - ch)
+        x0 = max(0, min(W - cw, x0))
+        y0 = max(0, min(H - ch, y0))
     return im.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.LANCZOS)
+
+
+def title_font(font_path, size):
+    """Prefer RAQM complex-text layout when the Pillow build supports it."""
+    try:
+        return ImageFont.truetype(font_path, size, layout_engine=ImageFont.Layout.RAQM)
+    except Exception:
+        return ImageFont.truetype(font_path, size)
 
 
 def draw_title(d, title, font_path, warnings):
     size = 56
     while size > 24:
-        f = ImageFont.truetype(font_path, size)
+        f = title_font(font_path, size)
         if d.textlength(title, font=f) <= W - 80:
             break
         size -= 4
-    f = ImageFont.truetype(font_path, size)
+    f = title_font(font_path, size)
     if d.textlength(title, font=f) > W - 40:
         warnings.append("Title is still wider than the frame. Shorten the title ('title' in the shots file).")
     x, y = W // 2, int(H * 0.18)
@@ -308,7 +336,7 @@ def main():
     try:
         from PIL import features
         if not features.check("raqm"):
-            warnings.append("Pillow has no libraqm: Bangla shaping may break (joined letters). Install with: pip install \"Pillow[raqm]\".")
+            warnings.append("Pillow has no libraqm: Bangla shaping may break (joined letters show as dotted placeholders). Use a libraqm-enabled Pillow build (e.g. conda-forge) or pre-render the title as an image.")
     except Exception:
         pass
     ffprobe = shutil.which("ffprobe")

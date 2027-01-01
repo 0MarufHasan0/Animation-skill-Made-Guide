@@ -26,7 +26,7 @@ fields and suggests the closest match (e.g. `"titel"` → did you mean `title`?)
 | `characters` | array | no | `[]` (empty stage) | see below |
 | `water` | boolean | no | `false` (land ground) | `true` |
 | `zoom` | number ≥ 1 | no | `1.0` (no zoom) | `1.15` |
-| `focus` | [number, number] px | no | frame centre `[360, 640]` | `[360, 700]` |
+| `focus` | [number, number] px | no | frame centre `[360, 640]` (auto-adjusted to keep heads/feet in crop) | `[360, 700]` |
 
 Unknown shot fields are an **error** with a did-you-mean suggestion.
 
